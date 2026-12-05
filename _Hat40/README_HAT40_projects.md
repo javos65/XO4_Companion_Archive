@@ -1,5 +1,7 @@
 # MachXO4C HAT40 Projects: MachXO4C_28RPI and MachXO4C_SENSHAT
 
+<img src="../images/SenseHAT.jpg" alt="SenseHAT" width="400"><img src="../images/RPI666_LCD.jpg" alt="rpi666_display" width="400">
+
 ## 1. Introduction
 
 These two projects use the Raspberry Pi 40-pin (HAT40) connector of the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). Each project drives a different Raspberry Pi accessory through that connector:
