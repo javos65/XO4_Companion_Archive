@@ -1,6 +1,6 @@
 # MachXO4 Companion Board: Lattice Prompt Build Projects
 
-<img src="../images/demo_strip.jpg" alt="Description" width="800">
+<img src="/images/demo_strip.jpg" alt="Description" width="800">
 
 ## Introduction
 
