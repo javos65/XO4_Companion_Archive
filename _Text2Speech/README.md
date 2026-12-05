@@ -1,5 +1,7 @@
 # MachXO4C TTS Projects: Text-to-Speech on the MachXO4 Companion Board
 
+<img src="../images/TTS_FFT.jpg" alt="tts" width="400">
+
 ## 1. Introduction
 
 The two projects speak text with a hardware text-to-speech engine, the custom IP block `tts_apb` 2.0.0, inside a RISC-V SoC (Propel, `riscv_sm`) on the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). The speech is a 10-bit PWM signal (32 kHz carrier, 16 kHz audio) that drives a speaker. Text is entered over the FTDI UART.
