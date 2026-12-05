@@ -12,6 +12,8 @@ All projects were created with the Lattice Prompt approach:
 - Claude Code builds the design through the Lattice Prompt MCP tools (Propel SoC and IP configuration, firmware build, Radiant build, timing checks, programming).
 - Each project records its decisions and deviations (design plan) and delivers a report. Where a prompt file exists, it can be used to recreate the project from scratch.
 
+<img src="/images/front.jpg" alt="demostrip" width="300" ><img src="/images/back.jpg" alt="demostrip" width="300" >
+
 Common characteristics:
 
 - Toolchain: Lattice Propel 2026.1.1 and Lattice Radiant 2026.1.1.
