@@ -1,5 +1,7 @@
 # MachXO4C 28RPI CSI Projects: MIPI Camera Streaming
 
+<img src="../images/XO4C_Mipi_BW.jpg" alt="csi" width="400">
+
 ## 1. Introduction
 
 This document describes the three related MIPI CSI-2 camera streaming projects for the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). A Raspberry Pi Camera V2 (Sony IMX219) is received through the board camera connector and shown on a Waveshare 2.8" DPI LCD (480 x 640, RGB666) on the Raspberry Pi 40-pin (HAT40) connector.

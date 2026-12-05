@@ -1,5 +1,7 @@
 # MachXO4C_GROVE_EINK: Tilt Display on a Grove Tri-Color E-Ink Screen
 
+<img src="../images/Xo4 eink2.jpg" alt="eink" width="400">
+
 ## 1. Introduction
 
 This demo runs on the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). The on-board FXLS8971CF accelerometer is read by a RISC-V SoC, and the tilt (X and Y) is drawn on a Seeed Grove Triple Color E-Ink 1.54" display (152 x 152 pixels, black, white and red). The screen also shows the MachXO4 logo and text blocks.

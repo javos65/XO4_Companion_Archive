@@ -1,5 +1,7 @@
 # MachXO4C_ARDRGB: Rolling Ball on the Arduino MKR RGB Shield
 
+<img src="../images/MKR_RGB.jpg" alt="MKR" width="400">
+
 ## 1. Introduction
 
 This demo runs on the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). An Arduino MKR RGB Shield (ASX00010) is plugged into the Arduino MKR header, and a ball rolls over its 7 x 12 LED matrix, steered by the on-board FXLS8971CF accelerometer. The design is a RISC-V SoC (Propel) with two custom IP cores. The project was built with the Lattice Prompt approach, and `doc/prompt_MKR_RGB.md` can be used to recreate it from scratch.

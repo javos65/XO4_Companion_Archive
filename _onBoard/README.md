@@ -1,5 +1,7 @@
 # MachXO4C Onboard Projects: ACCEL, FLS and INA236
 
+<img src="../images/Power_Rails.png" alt="ina236" width="400"><img src="../images/accel_example.png" alt="accel" width="400">
+
 ## 1. Introduction
 
 These three projects use only the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial) and its USB cable. No external hardware is needed: each project works with a part that is already on the board.

@@ -1,5 +1,7 @@
 # MachXO4C_PMOD_OLED: OLED Display on the Pmod Connector
 
+<img src="../images/PMOD_Oled.jpg" alt="pmod" width="400">
+
 ## 1. Introduction
 
 This demo runs on the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). A RISC-V SoC (Propel, RISC-V SM) drives a Digilent Pmod OLED (SSD1306, 128 x 32 pixels) through a custom 4-wire SPI peripheral. The project was built with the Lattice Prompt approach, and `doc/PROMPT_XO4_OLED.md` can be used to recreate it from scratch.
