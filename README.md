@@ -6,13 +6,13 @@
 
 This workspace contains a set of projects for the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). The board is new and has no online reference material, so each project was built from the board schematic, the pin-out workbook (XO4_Companion_Mapping.xlsx) and the vendor data sheets only.
 
+<img src="/images/front.jpg" alt="demostrip" width="300" ><img src="/images/back.jpg" alt="demostrip" width="300" >
+
 All projects were created with the Lattice Prompt approach:
 
 - A written project prompt describes the target hardware, pin map, architecture and rules.
 - Claude Code builds the design through the Lattice Prompt MCP tools (Propel SoC and IP configuration, firmware build, Radiant build, timing checks, programming).
 - Each project records its decisions and deviations (design plan) and delivers a report. Where a prompt file exists, it can be used to recreate the project from scratch.
-
-<img src="/images/front.jpg" alt="demostrip" width="300" ><img src="/images/back.jpg" alt="demostrip" width="300" >
 
 Common characteristics:
 
