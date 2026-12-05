@@ -1,6 +1,6 @@
 # MachXO4C 28RPI CSI Projects: MIPI Camera Streaming
 
-<img src="../images/XO4C_Mipi_BW.jpg" alt="csi" width="400">
+<img src="../../images/XO4C_Mipi_BW.jpg" alt="csi" width="400">
 
 ## 1. Introduction
 

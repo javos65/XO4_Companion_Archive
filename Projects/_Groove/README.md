@@ -1,6 +1,6 @@
 # MachXO4C_GROVE_EINK: Tilt Display on a Grove Tri-Color E-Ink Screen
 
-<img src="../images/Xo4 eink2.jpg" alt="eink" width="400">
+<img src="../../images/Xo4 eink2.jpg" alt="eink" width="400">
 
 ## 1. Introduction
 

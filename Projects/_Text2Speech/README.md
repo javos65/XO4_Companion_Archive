@@ -1,6 +1,6 @@
 # MachXO4C TTS Projects: Text-to-Speech on the MachXO4 Companion Board
 
-<img src="../images/TTS_FFT.jpg" alt="tts" width="400">
+<img src="../../images/TTS_FFT.jpg" alt="tts" width="400">
 
 ## 1. Introduction
 

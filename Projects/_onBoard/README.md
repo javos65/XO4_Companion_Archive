@@ -1,6 +1,6 @@
 # MachXO4C Onboard Projects: ACCEL, FLS and INA236
 
-<img src="../images/Power_Rails.png" alt="ina236" width="400"><img src="../images/accel_example.png" alt="accel" width="400">
+<img src="../../images/Power_Rails.png" alt="ina236" width="400"><img src="../../images/accel_example.png" alt="accel" width="400">
 
 ## 1. Introduction
 

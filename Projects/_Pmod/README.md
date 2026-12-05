@@ -1,6 +1,6 @@
 # MachXO4C_PMOD_OLED: OLED Display on the Pmod Connector
 
-<img src="../images/PMOD_Oled.jpg" alt="pmod" width="400">
+<img src="../../images/PMOD_Oled.jpg" alt="pmod" width="400">
 
 ## 1. Introduction
 

@@ -1,6 +1,6 @@
 # MachXO4C_ARDRGB: Rolling Ball on the Arduino MKR RGB Shield
 
-<img src="../images/MKR_RGB.jpg" alt="MKR" width="400">
+<img src="../../images/MKR_RGB.jpg" alt="MKR" width="400">
 
 ## 1. Introduction
 
