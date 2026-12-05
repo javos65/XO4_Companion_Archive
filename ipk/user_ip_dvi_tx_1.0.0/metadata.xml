@@ -1,0 +1,122 @@
+<?xml version="1.0" ?>
+<lsccip:ip xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip" xmlns:xi="http://www.w3.org/2001/XInclude" version="1.0">
+  <lsccip:general>
+    <lsccip:vendor>user</lsccip:vendor>
+    <lsccip:library>ip</lsccip:library>
+    <lsccip:name>dvi_tx</lsccip:name>
+    <lsccip:display_name>DVI Transmitter (TMDS)</lsccip:display_name>
+    <lsccip:version>1.0.0</lsccip:version>
+    <lsccip:category>Architecture_Modules,IO</lsccip:category>
+    <lsccip:min_radiant_version>2023.2</lsccip:min_radiant_version>
+    <lsccip:supported_products>
+      <lsccip:supported_family name="LFMXO4"/>
+    </lsccip:supported_products>
+    <lsccip:supported_platforms>
+      <lsccip:supported_platform name="radiant"/>
+      <lsccip:supported_platform name="esi"/>
+    </lsccip:supported_platforms>
+  </lsccip:general>
+
+  <lsccip:settings>
+    <!-- ############################## -->
+    <!--        General settings        -->
+    <!-- ############################## -->
+    <lsccip:setting id="INPUT_IF" group1="General" title="Input Interface"
+                    conn_mod="dvi_tx" type="param" value_type="string"
+                    options="['AXI4-Stream', 'Parallel']" default="AXI4-Stream"
+                    editable="True" hidden="False"/>
+    <lsccip:setting id="PIXEL_FMT" group1="General" title="Pixel Format"
+                    conn_mod="dvi_tx" type="param" value_type="string"
+                    options="['RGB888', 'RGB666']" default="RGB888"
+                    editable="True" hidden="False"/>
+    <lsccip:setting id="VIDEO_MODE" group1="General" title="Output Video Mode"
+                    conn_mod="dvi_tx" type="param" value_type="string"
+                    options="['640x480p60', '1280x720p30']" default="640x480p60"
+                    drc="fn_check_mode(VIDEO_MODE)"
+                    editable="True" hidden="False"/>
+    <lsccip:setting id="fifo_depth" group1="General" title="AXI4-Stream FIFO Depth (pixels)"
+                    conn_mod="dvi_tx" type="input" value_type="int"
+                    options="[512, 1024, 2048]" default="512"
+                    editable="INPUT_IF == 'AXI4-Stream'" hidden="False"/>
+
+    <!-- derived (hidden) parameters -->
+    <lsccip:setting id="RGB_W" group1="General" title="Bits per Colour"
+                    conn_mod="dvi_tx" type="param" value_type="int"
+                    default="8" value_expr="fn_rgb_w(PIXEL_FMT)"
+                    editable="False" hidden="True"/>
+    <lsccip:setting id="FIFO_AW" group1="General" title="FIFO Address Width"
+                    conn_mod="dvi_tx" type="param" value_type="int"
+                    default="9" value_expr="fn_fifo_aw(fifo_depth)"
+                    editable="False" hidden="True"/>
+
+    <!-- ############################## -->
+    <!--   Clock requirements (advice)  -->
+    <!-- ############################## -->
+    <lsccip:setting id="adv_clk_pix" group1="Clock Requirements" title="clk_pix_i (pixel clock)"
+                    conn_mod="dvi_tx" type="input" value_type="string"
+                    default="" value_expr="fn_adv_clk_pix(VIDEO_MODE)"
+                    editable="False" hidden="False"/>
+    <lsccip:setting id="adv_clk_ser" group1="Clock Requirements" title="clk_ser_i (serial clock)"
+                    conn_mod="dvi_tx" type="input" value_type="string"
+                    default="" value_expr="fn_adv_clk_ser(VIDEO_MODE)"
+                    editable="False" hidden="False"/>
+    <lsccip:setting id="adv_lane" group1="Clock Requirements" title="TMDS lane rate"
+                    conn_mod="dvi_tx" type="input" value_type="string"
+                    default="" value_expr="fn_adv_lane_rate(VIDEO_MODE)"
+                    editable="False" hidden="False"/>
+    <lsccip:setting id="adv_pll" group1="Clock Requirements" title="PLL suggestion (12 MHz ref)"
+                    conn_mod="dvi_tx" type="input" value_type="string"
+                    default="" value_expr="fn_adv_pll(VIDEO_MODE)"
+                    editable="False" hidden="False"/>
+    <lsccip:setting id="adv_axi_clk" group1="Clock Requirements" title="s_axis_aclk_i (stream clock)"
+                    conn_mod="dvi_tx" type="input" value_type="string"
+                    default="" value_expr="fn_adv_axi_clk(VIDEO_MODE)"
+                    editable="False" hidden="INPUT_IF != 'AXI4-Stream'"/>
+  </lsccip:settings>
+
+  <lsccip:ports>
+    <!-- clocks and reset -->
+    <lsccip:port name="clk_pix_i" dir="in"  conn_mod="dvi_tx" conn_port="clk_pix_i" port_type="clock"/>
+    <lsccip:port name="clk_ser_i" dir="in"  conn_mod="dvi_tx" conn_port="clk_ser_i" port_type="clock"/>
+    <lsccip:port name="rst_n_i"   dir="in"  conn_mod="dvi_tx" conn_port="rst_n_i"   port_type="reset"/>
+
+    <!-- parallel RGB interface -->
+    <lsccip:port name="r_i" dir="in" conn_mod="dvi_tx" conn_port="r_i" range="(RGB_W-1, 0)"
+                 stick_low="INPUT_IF != 'Parallel'"/>
+    <lsccip:port name="g_i" dir="in" conn_mod="dvi_tx" conn_port="g_i" range="(RGB_W-1, 0)"
+                 stick_low="INPUT_IF != 'Parallel'"/>
+    <lsccip:port name="b_i" dir="in" conn_mod="dvi_tx" conn_port="b_i" range="(RGB_W-1, 0)"
+                 stick_low="INPUT_IF != 'Parallel'"/>
+    <lsccip:port name="de_i"    dir="in" conn_mod="dvi_tx" conn_port="de_i"    stick_low="INPUT_IF != 'Parallel'"/>
+    <lsccip:port name="hsync_i" dir="in" conn_mod="dvi_tx" conn_port="hsync_i" stick_low="INPUT_IF != 'Parallel'"/>
+    <lsccip:port name="vsync_i" dir="in" conn_mod="dvi_tx" conn_port="vsync_i" stick_low="INPUT_IF != 'Parallel'"/>
+
+    <!-- AXI4-Stream video interface -->
+    <lsccip:port name="s_axis_aclk_i"    dir="in"  conn_mod="dvi_tx" conn_port="s_axis_aclk_i"
+                 port_type="clock" stick_low="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="s_axis_aresetn_i" dir="in"  conn_mod="dvi_tx" conn_port="s_axis_aresetn_i"
+                 port_type="reset" stick_low="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="s_axis_tdata_i"   dir="in"  conn_mod="dvi_tx" conn_port="s_axis_tdata_i"
+                 range="(3*RGB_W-1, 0)" stick_low="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="s_axis_tvalid_i"  dir="in"  conn_mod="dvi_tx" conn_port="s_axis_tvalid_i"
+                 stick_low="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="s_axis_tready_o"  dir="out" conn_mod="dvi_tx" conn_port="s_axis_tready_o"
+                 dangling="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="s_axis_tuser_i"   dir="in"  conn_mod="dvi_tx" conn_port="s_axis_tuser_i"
+                 stick_low="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="s_axis_tlast_i"   dir="in"  conn_mod="dvi_tx" conn_port="s_axis_tlast_i"
+                 stick_low="INPUT_IF != 'AXI4-Stream'"/>
+    <lsccip:port name="video_locked_o"   dir="out" conn_mod="dvi_tx" conn_port="video_locked_o"
+                 dangling="INPUT_IF != 'AXI4-Stream'"/>
+
+    <!-- TMDS outputs -->
+    <lsccip:port name="tmds_clk_p_o" dir="out" conn_mod="dvi_tx" conn_port="tmds_clk_p_o"/>
+    <lsccip:port name="tmds_clk_n_o" dir="out" conn_mod="dvi_tx" conn_port="tmds_clk_n_o"/>
+    <lsccip:port name="tmds_d_p_o"   dir="out" conn_mod="dvi_tx" conn_port="tmds_d_p_o" range="(2, 0)"/>
+    <lsccip:port name="tmds_d_n_o"   dir="out" conn_mod="dvi_tx" conn_port="tmds_d_n_o" range="(2, 0)"/>
+  </lsccip:ports>
+
+  <lsccip:outFileConfigs>
+    <lsccip:fileConfig name="wrapper" file_suffix="v" file_description="top_level_verilog"></lsccip:fileConfig>
+  </lsccip:outFileConfigs>
+</lsccip:ip>

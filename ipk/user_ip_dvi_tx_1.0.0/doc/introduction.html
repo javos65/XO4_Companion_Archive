@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>DVI Transmitter (TMDS)</title>
+<style>
+body { font-family: Arial, sans-serif; font-size: 13px; margin: 16px; }
+table { border-collapse: collapse; margin: 8px 0; }
+td, th { border: 1px solid #999; padding: 3px 8px; text-align: left; }
+th { background: #eee; }
+.warn { color: #a00000; }
+</style></head>
+<body>
+<h2>DVI Transmitter (TMDS) - dvi_tx 1.0.0</h2>
+<p>Sends video as DVI 1.0 (TMDS) on four pseudo-differential LVCMOS33 pin pairs
+of a MachXO4 device. Each pin is driven by its own ODDRXE (N pin = inverted data),
+so no differential output buffer is needed. Built for an HSTX-style
+DVI adapter (series resistors on the adapter, 50 ohm termination to 3.3 V in the sink).</p>
+
+<h3>Configuration</h3>
+<table>
+<tr><th>Setting</th><th>Options</th><th>Notes</th></tr>
+<tr><td>Input Interface</td><td>AXI4-Stream, Parallel</td>
+    <td>AXI4-Stream: internal timing generator and asynchronous FIFO.
+        Parallel: the source drives r/g/b, de, hsync, vsync on clk_pix_i.</td></tr>
+<tr><td>Pixel Format</td><td>RGB888, RGB666</td>
+    <td>RGB666 is widened to 8 bit by MSB replication (0 stays 0, 63 becomes 255).</td></tr>
+<tr><td>Output Video Mode</td><td>640x480p60, 1280x720p30</td>
+    <td>For Parallel input the source supplies the timing; the mode then sets the clock advice.</td></tr>
+<tr><td>AXI4-Stream FIFO Depth</td><td>512, 1024, 2048</td><td>Pixels; 26 bits per entry (EBR).</td></tr>
+</table>
+
+<h3>Clock requirements</h3>
+<table>
+<tr><th>Mode</th><th>clk_pix_i</th><th>clk_ser_i</th><th>Lane rate</th><th>PLL with 12 MHz reference</th></tr>
+<tr><td>640x480p60</td><td>25.200 MHz</td><td>126.000 MHz</td><td>252 Mbps</td>
+    <td>x10.5 frac-N, VCO 504 MHz, CLKOP /4, CLKOS /20</td></tr>
+<tr><td>1280x720p30</td><td>37.125 MHz</td><td>185.625 MHz</td><td class="warn">371.25 Mbps</td>
+    <td>x15.46875 frac-N, VCO 556.875 MHz, CLKOP /3, CLKOS /15</td></tr>
+</table>
+<ul>
+<li><b>clk_ser_i must be exactly 5 x clk_pix_i and come from the same PLL</b>
+    (CLKOP and CLKOS of one PLL, same VCO), so the edges are aligned. The
+    symbol hand-over from clk_pix_i to clk_ser_i is a synchronous, timed path:
+    do <b>not</b> put a false path or asynchronous clock group between them.</li>
+<li>Use <b>clk_ser_i</b> on CLKOP (the faster output) and clk_pix_i on CLKOS.</li>
+<li>Drive rst_n_i from the PLL lock (e.g. <code>pll_lock &amp; ~board_reset</code>).
+    The reset is synchronised internally for every clock domain.</li>
+<li><b>s_axis_aclk_i</b> (AXI4-Stream only) may have any frequency and phase:
+    the FIFO is asynchronous. Declare it as an asynchronous clock group against
+    clk_pix_i / clk_ser_i. It must deliver the active pixels at the line rate;
+    an aclk at or above clk_pix_i with tvalid held high is always sufficient.</li>
+<li class="warn">1280x720p30 needs 371.25 Mbps per lane, above the 300 Mbps DDRX1
+    output limit of MachXO4 generic I/O (FPGA-DS-02125). It works on the reference
+    board but is out of specification. The ODDRXE minimum-pulse-width check fails at
+    185.625 MHz, so the post-PAR timing check stop must be disabled to build it.</li>
+</ul>
+
+<h3>AXI4-Stream video interface</h3>
+<ul>
+<li>tdata = {R, G, B}, 24 bits (RGB888) or 18 bits (RGB666); one pixel per beat.</li>
+<li>tuser = 1 on the first pixel of a frame; tlast = 1 on the last pixel of each line.</li>
+<li>tready is high while the FIFO has room. The output locks on the first frame
+    start; after an underflow or a tuser/tlast position error the block sends
+    black and re-locks on the next frame start. video_locked_o shows the state.</li>
+</ul>
+
+<h3>Ports</h3>
+<table>
+<tr><th>Port</th><th>Dir</th><th>Description</th></tr>
+<tr><td>clk_pix_i, clk_ser_i</td><td>in</td><td>Pixel clock, 5x serial clock (same PLL)</td></tr>
+<tr><td>rst_n_i</td><td>in</td><td>Asynchronous reset, active low</td></tr>
+<tr><td>r_i, g_i, b_i, de_i, hsync_i, vsync_i</td><td>in</td><td>Parallel interface (hsync/vsync sent at the level they arrive)</td></tr>
+<tr><td>s_axis_*</td><td>in/out</td><td>AXI4-Stream video interface</td></tr>
+<tr><td>video_locked_o</td><td>out</td><td>AXI4-Stream: output locked to the stream</td></tr>
+<tr><td>tmds_clk_p_o/n_o, tmds_d_p_o[2:0]/n_o[2:0]</td><td>out</td>
+    <td>TMDS lanes: clock, [0] blue + syncs, [1] green, [2] red. Connect directly to pins.</td></tr>
+</table>
+
+<h3>Pin constraints</h3>
+<p>Place each P/N pair in the same bank, IO_TYPE=LVCMOS33. The outputs come straight
+from ODDRXE cells, so they must go to pins without further logic.</p>
+</body>
+</html>
