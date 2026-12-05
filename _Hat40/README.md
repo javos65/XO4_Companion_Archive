@@ -4,6 +4,8 @@
 
 This demo runs on the Lattice MachXO4 Companion Board Rev A (device LFMXO4-110HC-6BBG256I, speed grade 6, industrial). A RISC-V SoC (Propel, `riscv_sm`) reads and drives a Raspberry Pi Sense HAT V2 over I2C and reports on the FTDI UART. The project was built with the Lattice Prompt approach, and `doc/PROMPT_SenseHat_Project.md` can be used to recreate it from scratch.
 
+![[../images/SenseHat.jpg|300]]
+
 ## 2. Project facts
 
 | Item | Value |
