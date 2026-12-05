@@ -1,6 +1,6 @@
 # MachXO4 Companion Board: Lattice Prompt Build Projects
 
-![A sunset over London](/images/XO4C_Mipi_BW.jpg)
+![A sunset over London](../images/XO4C_Mipi_BW.jpg)
 
 ## Introduction
 
