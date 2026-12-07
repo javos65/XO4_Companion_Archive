@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><title>dvi_mon1 IP</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:980px;margin:2em auto;line-height:1.45}
+table{border-collapse:collapse;margin:0.6em 0}
+td,th{border:1px solid #888;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#e8edf5}
+code,pre{background:#f0f0f0}
+code{padding:0 3px}
+pre{padding:8px;overflow-x:auto}
+</style>
+</head>
+<body>
+<h1>dvi_mon1: APB monochrome text monitor with DVI output</h1>
+<p>Version 1.0.0, device family LFMXO4. APB slave peripheral for Lattice Propel. It shows an 80 x 60, 40 x 30 or 90 x 60 character screen,
+green on black, as 640 x 480 @ 60 Hz DVI (TMDS). Software writes up to 80 characters (one full line) per transfer; the IP keeps the
+cursor, wraps lines, scrolls and renders the characters with an 8 x 8 font. The package contains the RTL, the register
+map and a BSP driver (section 6).</p>
+
+<h2>1. Features</h2>
+<ul>
+  <li>80 x 60, 40 x 30 or 90 x 60 characters (option), frame buffer of up to 5400 bytes in block RAM (dual clock: write on the APB clock, read on the pixel clock).</li>
+  <li>Font: 8 x 8 pixel cell, ASCII 0x20..0x7E, ink area at most 7 x 7 (the last column and the last row are spacing).
+      Codes 0x00..0x1F and 0x7F and above are reserved; CR and LF are control codes.</li>
+  <li>Green (0x00FF00) on black, block cursor (inverted cell) with optional blink (about 1.9 Hz).</li>
+  <li>Control codes: CR (0x0D) to column 0, LF (0x0A) one line down; wrap at column 80; hardware scroll (ring of 60 rows,
+      the line that scrolls off is blanked).</li>
+  <li>APB: up to 80 characters per transfer (twenty 32-bit words, four characters each), 1 character register, zero wait states.</li>
+  <li>TMDS: three data lanes and one clock lane as LVCMOS33 pseudo-differential DDR outputs (the scheme of the MachXO4C_CSI_DVI
+      project, for the Adafruit HSTX-to-DVI adapter on the CSI connector).</li>
+</ul>
+
+<h2>1a. IP options (set before the block is built)</h2>
+<table border="1" cellpadding="4">
+<tr><th>Option</th><th>Values (default first)</th><th>Effect</th></tr>
+<tr><td>Screen size</td><td>80x60, 40x30, 90x60</td><td>80x60: 640 x 480 video. 40x30: 640 x 480 video, every font pixel is 2 x 2 screen pixels (16 x 16 pixel cells, 320 x 240 effective pixels). 90x60: 720 x 480 video at 60 Hz (CEA-861 480p), 8 x 8 pixel cells. The video mode determines the PLL clocks, see the clock table below.</td></tr>
+<tr><td>Font type</td><td>Standard, C64 style</td><td>8 x 8 font ROM; the C64 style font is generated from the 8x8 font table font8x8_c64.h supplied with the project</td></tr>
+<tr><td>Text color</td><td>Green, Amber, White, Red, Blue, Light Blue, Black</td><td>Reset value of COLOR[15:0] (RGB565): Green 0x07E0, Amber 0xFD40, White 0xFFFF, Red 0xF800, Blue 0x2973, Light Blue 0x737D, Black 0x0000</td></tr>
+<tr><td>Background color</td><td>Black, Amber, White, Red, Blue, Light Blue, Green</td><td>Reset value of COLOR[31:16]</td></tr>
+</table>
+<p>Design rule: the text colour and the background colour must differ (for example no black on black); the configuration dialog reports an error otherwise.
+The register INFO (0x24, read only) returns the build options: [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 style font, [18] 90x60 mode. The BSP driver reads it in dvi_mon1_init and stores it in dvi_mon1_t (cols, rows, pix_double, font_c64).</p>
+<p>Font note: the glyphs of [ and ] in the C64 style font were interchanged in the supplied source file and are corrected in this version.</p>
+<h2>2. Ports</h2>
+<table>
+<tr><th>Port</th><th>Dir</th><th>Description</th></tr>
+<tr><td>clk_i, rst_n_i</td><td>in</td><td>APB clock (24 MHz in the reference design) and active-low reset</td></tr>
+<tr><td>PSEL, PENABLE, PADDR[7:0], PWRITE, PWDATA[31:0], PRDATA[31:0], PREADY, PSLVERR</td><td>in/out</td><td>APB slave, PREADY = 1, PSLVERR = 0</td></tr>
+<tr><td>clk_pix_i</td><td>in</td><td>Pixel clock: 25.2 MHz for 80x60 and 40x30, 27 MHz for 90x60</td></tr>
+<tr><td>clk_ser_i</td><td>in</td><td>Serial clock = 5 x pixel clock: 126 MHz for 80x60 and 40x30, 135 MHz for 90x60; from the same PLL as clk_pix_i</td></tr>
+<tr><td>pll_lock_i</td><td>in</td><td>Lock of that PLL; holds the video logic in reset until locked</td></tr>
+<tr><td>tmds_clk_p_o, tmds_clk_n_o</td><td>out</td><td>TMDS clock lane</td></tr>
+<tr><td>tmds_d_p_o[2:0], tmds_d_n_o[2:0]</td><td>out</td><td>TMDS data lanes: 0 = blue and syncs, 1 = green, 2 = red</td></tr>
+</table>
+<p>The APB clock and the pixel clock are asynchronous to each other. The reference design declares them asynchronous
+in the constraints; the pixel and serial clocks must be related (same PLL).</p>
+
+<h3>Screen sizes, clock inputs and logic size</h3>
+<table>
+<tr><th>Option</th><th>Characters</th><th>Video mode (active / total)</th><th>clk_pix_i</th><th>clk_ser_i</th><th>LUT4 (device 9400)</th><th>Registers</th><th>Block RAM (device 48)</th><th>Status</th></tr>
+<tr><td>80x60</td><td>80 x 60, 8 x 8 cells</td><td>640 x 480 @ 60 Hz / 800 x 525</td><td>25.2 MHz</td><td>126 MHz</td><td>3612 (38%)</td><td>1607</td><td>39 (81%), 3 frame buffer banks</td><td>built, timing met, tested on the board</td></tr>
+<tr><td>40x30</td><td>40 x 30, 16 x 16 cells (320 x 240 effective pixels)</td><td>640 x 480 @ 60 Hz / 800 x 525</td><td>25.2 MHz</td><td>126 MHz</td><td>3525 (38%)</td><td>1590</td><td>35 (73%), 1 frame buffer bank</td><td>built, timing met, tested on the board</td></tr>
+<tr><td>90x60</td><td>90 x 60, 8 x 8 cells</td><td>720 x 480 @ 60 Hz (CEA-861 480p) / 858 x 525</td><td>27 MHz</td><td>135 MHz</td><td>3605 (38%)</td><td>1605</td><td>39 (81%), 3 frame buffer banks</td><td>built, timing met (0 failing endpoints), not yet loaded on the board</td></tr>
+</table>
+<p>All figures were measured with Radiant (C64 font, white on blue, whole SoC included). The Standard font is about 20 LUT4 smaller.</p>
+<h3>FPGA usage by screen size</h3>
+<table>
+<tr><th>Screen size</th><th>Logic LUT4</th><th>Ripple LUT4 (CCU2 carry)</th><th>Distributed RAM LUT4</th><th>Total LUT4 (of 9400)</th><th>Slice registers (of 9400)</th><th>Block RAM / EBR (of 48)</th><th>Frame buffer banks</th><th>Timing</th></tr>
+<tr><td>80x60</td><td>2962</td><td>356</td><td>294</td><td>3612 (38%)</td><td>1607 (17%)</td><td>39 (81%)</td><td>3</td><td>met, 0 failing endpoints</td></tr>
+<tr><td>40x30</td><td>2875</td><td>356</td><td>294</td><td>3525 (38%)</td><td>1590 (17%)</td><td>35 (73%)</td><td>1</td><td>met, 0 failing endpoints</td></tr>
+<tr><td>90x60</td><td>2888</td><td>424</td><td>294</td><td>3606 (38%)</td><td>1605 (17%)</td><td>39 (81%)</td><td>3</td><td>met, 0 failing endpoints</td></tr>
+</table>
+<p>Measured with Radiant 2026.1.1 (device LFMXO4-110HC, speed grade 6), C64 font, white on blue, whole SoC included (RISC-V nano, 32 KB system memory in this table, AHB-Lite, APB, UART, GPIO, two PLLs). Each frame buffer bank is one block RAM of 2048 bytes. The rest of the block RAMs belong to the system memory and the other blocks. Both PLLs are used in every build.</p>
+<h3>Effect of a 16 KB system memory</h3>
+<p>The firmware (code, data, heap and stack) needs 10488 bytes, so the SoC system memory can be reduced from 32 KB (8192 words) to 16 KB (4096 words, address 0x00000000 to 0x00003FFF; peripheral addresses unchanged; linker script length 0x4000). The system memory is dual port, and halving it saved 16 block RAMs. Measured for the 90x60 option (C64 font, white on blue):</p>
+<table>
+<tr><th>Item</th><th>32 KB system memory</th><th>16 KB system memory</th></tr>
+<tr><td>Block RAM (of 48)</td><td>39 (81%)</td><td>23 (48%)</td></tr>
+<tr><td>Total LUT4 (of 9400)</td><td>3606 (38%)</td><td>3440 (37%)</td></tr>
+<tr><td>Slice registers (of 9400)</td><td>1605 (17%)</td><td>1591 (17%)</td></tr>
+<tr><td>Timing</td><td>met, 0 failing endpoints</td><td>met, 0 failing endpoints</td></tr>
+</table>
+<p>The 80x60 and 40x30 options were not rebuilt with 16 KB. Because the saving comes from the system memory alone, their block RAM use is expected to be 23 (80x60, 3 frame buffer banks) and 19 (40x30, 1 bank); these two values are derived, not measured. Free firmware space with 16 KB: about 5.9 KB.</p>
+
+<h3>Clock requirements (PLL advice for clk_pix_i and clk_ser_i)</h3>
+<table>
+<tr><th>Screen size</th><th>Video mode</th><th>clk_pix_i</th><th>clk_ser_i (5 x)</th><th>Bit rate per lane</th><th>Sync polarity</th></tr>
+<tr><td>80x60</td><td>640 x 480 @ 60 Hz, 800 x 525 total</td><td>25.2 MHz</td><td>126 MHz</td><td>252 Mbit/s</td><td>HS and VS negative</td></tr>
+<tr><td>40x30</td><td>640 x 480 @ 60 Hz (double pixel)</td><td>25.2 MHz</td><td>126 MHz</td><td>252 Mbit/s</td><td>HS and VS negative</td></tr>
+<tr><td>90x60</td><td>720 x 480 @ 60 Hz, 858 x 525 total</td><td>27 MHz</td><td>135 MHz</td><td>270 Mbit/s</td><td>HS and VS negative</td></tr>
+</table>
+<ul>
+  <li>Generate both clocks from one PLL (same VCO) so that the serial clock is exactly five times the pixel clock and in phase; the IP does not contain a PLL.</li>
+  <li>Reference 12 MHz: 25.2 MHz and 126 MHz use a VCO of 504 MHz (feedback 10.5, output dividers 4 and 20). 27 MHz and 135 MHz use a VCO of 540 MHz (feedback 11.25, output dividers 4 and 20). The VCO range of the MachXO4 PLL is 200 to 800 MHz.</li>
+  <li>Select the PLL output frequencies when you change the Screen size option; the option itself does not change the PLL. A wrong clock gives no picture or a monitor out of range message.</li>
+  <li>Measured limit: a Radiant build with a 210 MHz serial clock (960 x 600) failed the minimum pulse width check of the serialiser output cell (ODDR, SCLK), which allows at most 150 MHz. Keep the serial clock at or below 150 MHz, that is a pixel clock of 30 MHz or less. The 90x60 option (27 MHz and 135 MHz) meets timing.</li>
+  <li>The system (APB) clock is independent of the video clocks.</li>
+</ul>
+
+<h2>3. Register map</h2>
+<table>
+<tr><th>Offset</th><th>Name</th><th>Access</th><th>Content</th></tr>
+<tr><td>0x00</td><td>ID</td><td>RO</td><td>0x44564D31 ("DVM1")</td></tr>
+<tr><td>0x04</td><td>STATUS</td><td>RW</td><td>[0] BUSY, [1] OVERRUN (write 1 to clear), [2] VBLANK, [3] LOCK</td></tr>
+<tr><td>0x08</td><td>CONTROL</td><td>RW</td><td>[0] DISP_EN, [1] CURSOR_EN, [2] CURSOR_BLINK; reset 0x7</td></tr>
+<tr><td>0x0C</td><td>CURSOR</td><td>RW</td><td>[6:0] COL (0..COLS-1), [14:8] ROW (0..ROWS-1); larger values are clamped</td></tr>
+<tr><td>0x10</td><td>COMMAND</td><td>WO</td><td>[0] CLEAR (blank screen, cursor and scroll to home), [1] HOME (cursor to 0,0)</td></tr>
+<tr><td>0x14</td><td>SEND</td><td>RW</td><td>[6:0] N: write starts processing the first N bytes (1..80) of TXBUF; N = 0 is ignored, N above 80 is limited to 80; read returns the last N</td></tr>
+<tr><td>0x18</td><td>CHAR</td><td>WO</td><td>[7:0] send one character</td></tr>
+<tr><td>0x1C</td><td>SCROLL</td><td>RO</td><td>[6:0] TOP: frame buffer row that is shown on the first text line</td></tr>
+<tr><td>0x20</td><td>COLOR</td><td>RW</td><td>[15:0] character (foreground) colour, RGB565 (red [15:11], green [10:5], blue [4:0]); [31:16] background colour, RGB565. Reset 0x000007E0 = green on black. The new colours are taken over at the next vertical blanking, so a frame never changes colour half way.</td></tr>
+<tr><td>0x40 .. 0x8C</td><td>TXBUF0..19</td><td>WO</td><td>Transmit buffer, byte i is bits [8*(i mod 4)+7 : 8*(i mod 4)] of word i/4</td></tr>
+</table>
+<p>While BUSY = 1, every write to CURSOR, COMMAND, SEND, CHAR and TXBUF is ignored and sets OVERRUN. A transfer of 80 characters
+takes about 400 clock cycles, CLEAR about 4800 cycles, a scroll 80 cycles. The driver waits for BUSY = 0 before every write.</p>
+
+<h2>4. Start-up sequence</h2>
+<ol>
+  <li>Check ID (0x44564D31).</li>
+  <li>Optionally check STATUS.LOCK (video PLL locked).</li>
+  <li>CONTROL = 0x7 (reset value), COMMAND = CLEAR.</li>
+  <li>Write characters with TXBUF0..19 plus SEND, or one at a time with CHAR.</li>
+</ol>
+
+<h2>5. Hardware notes</h2>
+<ul>
+  <li>Video mode 640 x 480, 60 Hz: 800 x 525 total, sync polarity negative, pixel clock 25.2 MHz (nominal 25.175 MHz); with option 90x60: 720 x 480, 858 x 525 total, pixel clock 27 MHz.</li>
+  <li>Serial clock 126 MHz, two bits per clock through a DDR output (252 Mbit/s per lane). The N pins are driven by their
+      own DDR cell with inverted data. Bank 2 pins support a generic DDR output up to 300 Mbit/s.</li>
+  <li>The cursor position and scroll offset are sampled by the pixel logic only during vertical blanking, so a frame is never
+      split. The enable bits use two-stage synchronisers.</li>
+  <li>The frame buffer is not cleared by reset (block RAM content after configuration is 0, which is shown as blank);
+      use COMMAND.CLEAR to fill it with spaces.</li>
+</ul>
+
+<h2>6. BSP driver (driver/dvi_mon1.h, driver/dvi_mon1.c)</h2>
+<p>Return value: 1 = success, 0 = failure (timeout, bad argument or wrong ID). Every wait is bounded by
+<code>DVI_MON1_TIMEOUT</code> polls of STATUS. The base address is taken from <code>sys_platform.h</code>
+(<code>DVI_MON1_DEFAULT_BASE</code>); a driver instance is a <code>dvi_mon1_t</code>.</p>
+
+<h3>Constants</h3>
+<table>
+<tr><th>Name</th><th>Value</th><th>Meaning</th></tr>
+<tr><td>DVI_MON1_REG_ID / STATUS / CONTROL / CURSOR / COMMAND / SEND / CHAR / SCROLL / TXBUF</td><td>0x00 / 0x04 / 0x08 / 0x0C / 0x10 / 0x14 / 0x18 / 0x1C / 0x40</td><td>Register offsets</td></tr>
+<tr><td>DVI_MON1_ID_VALUE</td><td>0x44564D31</td><td>Expected ID</td></tr>
+<tr><td>DVI_MON1_STATUS_BUSY / OVERRUN / VBLANK / LOCK</td><td>bit 0 / 1 / 2 / 3</td><td>STATUS bits</td></tr>
+<tr><td>DVI_MON1_CTRL_DISP_EN / CURSOR_EN / BLINK / RESET</td><td>bit 0 / bit 1 / bit 2 / 0x7</td><td>CONTROL bits and reset value</td></tr>
+<tr><td>DVI_MON1_CMD_CLEAR / HOME</td><td>bit 0 / bit 1</td><td>COMMAND bits</td></tr>
+<tr><td>DVI_MON1_COLS, DVI_MON1_ROWS</td><td>80, 60 (largest: DVI_MON1_MAX_COLS 90, DVI_MON1_MAX_ROWS 60)</td><td>Screen size of the default option</td></tr>
+<tr><td>DVI_MON1_MAXLEN</td><td>80</td><td>Characters per hardware transfer</td></tr>
+<tr><td>DVI_MON1_RGB565(r, g, b) / DVI_MON1_COLORS(fg, bg)</td><td>macros</td><td>Build an RGB565 value from 8 bit channels, and the 32 bit COLOR register value from a foreground and a background colour</td></tr>
+<tr><td>DVI_MON1_BLACK, WHITE, GRAY, LIGHT_GRAY, DARK_GRAY, RED, GREEN, BLUE, YELLOW, CYAN, MAGENTA, ORANGE, AMBER, DARK_GREEN, LIGHT_GREEN, NAVY</td><td>RGB565</td><td>Predefined colours</td></tr>
+<tr><td>DVI_MON1_TIMEOUT</td><td>200000</td><td>Polls before a wait gives up</td></tr>
+<tr><td>DVI_MON1_CR, DVI_MON1_LF</td><td>0x0D, 0x0A</td><td>Control characters</td></tr>
+<tr><td>DVI_MON1_DEFAULT_BASE</td><td>from sys_platform.h</td><td>Base address of the instance</td></tr>
+</table>
+
+<h3>Functions</h3>
+<table>
+<tr><th>Function</th><th>Description</th></tr>
+<tr><td><code>uint32_t dvi_mon1_read_reg(const dvi_mon1_t *d, uint32_t offset)</code></td><td>Read a register.</td></tr>
+<tr><td><code>void dvi_mon1_write_reg(const dvi_mon1_t *d, uint32_t offset, uint32_t value)</code></td><td>Write a register.</td></tr>
+<tr><td><code>int dvi_mon1_init(dvi_mon1_t *d, uint32_t base)</code></td><td>Store the base, check the ID, display and cursor on, clear the screen. 0 if the ID is wrong.</td></tr>
+<tr><td><code>uint32_t dvi_mon1_get_id(d)</code></td><td>ID register.</td></tr>
+<tr><td><code>uint32_t dvi_mon1_status(d)</code></td><td>STATUS register.</td></tr>
+<tr><td><code>int dvi_mon1_wait_idle(d)</code></td><td>Wait for BUSY = 0; 0 on timeout.</td></tr>
+<tr><td><code>int dvi_mon1_clear_overrun(d)</code>, <code>int dvi_mon1_overrun(d)</code></td><td>Clear or test the OVERRUN flag.</td></tr>
+<tr><td><code>int dvi_mon1_video_locked(d)</code></td><td>1 when the video PLL is locked.</td></tr>
+<tr><td><code>void dvi_mon1_wait_vblank(d)</code></td><td>Bounded wait for the next vertical blanking period.</td></tr>
+<tr><td><code>int dvi_mon1_display(d, int on)</code></td><td>Text on, or black screen.</td></tr>
+<tr><td><code>int dvi_mon1_cursor(d, int on, int blink)</code></td><td>Block cursor on or off, blinking or steady.</td></tr>
+<tr><td><code>int dvi_mon1_clear(d)</code>, <code>int dvi_mon1_home(d)</code></td><td>Clear the screen and home the cursor; home the cursor only.</td></tr>
+<tr><td><code>int dvi_mon1_set_cursor(d, unsigned col, unsigned row)</code></td><td>Move the cursor; 0 if col or row is out of range.</td></tr>
+<tr><td><code>int dvi_mon1_get_cursor(d, unsigned *col, unsigned *row)</code></td><td>Read the cursor position.</td></tr>
+<tr><td><code>uint32_t dvi_mon1_scroll_top(d)</code></td><td>Scroll offset (TOP).</td></tr>
+<tr><td><code>int dvi_mon1_putc(d, char c)</code></td><td>One character through the CHAR register.</td></tr>
+<tr><td><code>int dvi_mon1_write(d, const char *s, size_t len)</code></td><td>Any number of characters, 80 per hardware transfer.</td></tr>
+<tr><td><code>int dvi_mon1_set_colors(d, fg, bg)</code></td><td>Set character and background colour (RGB565).</td></tr>
+<tr><td><code>int dvi_mon1_set_fg(d, fg) / dvi_mon1_set_bg(d, bg)</code></td><td>Change one of the two colours.</td></tr>
+<tr><td><code>uint32_t dvi_mon1_get_colors(d)</code></td><td>COLOR register, background in [31:16], foreground in [15:0].</td></tr>
+<tr><td><code>int dvi_mon1_puts(d, const char *s)</code></td><td>Zero-terminated string.</td></tr>
+<tr><td><code>int dvi_mon1_newline(d)</code></td><td>CR and LF.</td></tr>
+<tr><td><code>int dvi_mon1_puts_at(d, unsigned col, unsigned row, const char *s)</code></td><td>Move the cursor and print.</td></tr>
+<tr><td><code>int dvi_mon1_printf(d, const char *fmt, ...)</code></td><td>Formatted output, 128 characters at most.</td></tr>
+<tr><td><code>int dvi_mon1_clear_line(d, unsigned row)</code></td><td>Blank one row (79 cells on row 59) and put the cursor at its start.</td></tr>
+</table>
+
+<h3>Example</h3>
+<pre>
+dvi_mon1_t mon;
+if (dvi_mon1_init(&amp;mon, DVI_MON1_DEFAULT_BASE)) {
+    dvi_mon1_puts(&amp;mon, "Hello DVI_Mon1\r\n");
+    dvi_mon1_puts_at(&amp;mon, 10, 20, "row 20, column 10");
+    dvi_mon1_printf(&amp;mon, "\r\ncount = %d", 42);
+}
+</pre>
+
+<h2>Demo firmware (XO4_SW/main.c)</h2>
+<table>
+<tr><th>Message</th><th>Text on the screen</th><th>What it explains</th></tr>
+<tr><td>1</td><td>dvi_mon1_printf() prints to the screen</td><td>formatted output to the DVI screen</td></tr>
+<tr><td>2</td><td>printf() prints to the UART terminal</td><td>the standard C printf goes to the serial terminal, not to the screen</td></tr>
+<tr><td>3</td><td>dvi_mon1_puts(s) sends a text string</td><td>one string, any length</td></tr>
+<tr><td>4</td><td>dvi_mon1_putc(c) sends one character</td><td>single character, goes through the CHAR register</td></tr>
+<tr><td>5</td><td>dvi_mon1_newline() sends CR and LF</td><td>cursor to column 0 and one row down, scrolls at the bottom</td></tr>
+<tr><td>6</td><td>dvi_mon1_set_cursor(x,y) moves cursor</td><td>column x, row y</td></tr>
+<tr><td>7</td><td>dvi_mon1_puts_at(x,y,s) text at x,y</td><td>set_cursor followed by puts</td></tr>
+<tr><td>8</td><td>dvi_mon1_set_colors(fg,bg) colours</td><td>RGB565 character and background colour, applies to the whole screen</td></tr>
+</table>
+<p>The demo (XO4_SW/main.c) sends one message every 5 seconds to the screen (dvi_mon1_printf) and to the serial terminal (printf), each with a counter [0000], [0001], and so on. The eight messages repeat in a loop. The time base is the vertical blanking flag of the IP, 60 frames per second.</p>
+<ul>
+<li><b>Colour change.</b> After every 10 messages the function toggle_colors() switches the whole screen between white on blue and green on black with dvi_mon1_set_colors().</li>
+<li><b>Rotating line.</b> After every 5th message the function spinner_demo(label, done_text) shows a rotating line for 3 seconds. It prints a label, reads the cursor position with dvi_mon1_get_cursor(), and then writes one of the characters / - \ | at that fixed x,y position with dvi_mon1_puts_at(), changing the character every 4 frames (15 steps per second). Because the cursor is moved back to the same cell each time, the line appears to rotate in place. At the end the spinner cell is replaced by the text done and the cursor moves to the next line. The serial receive echo and the frame counter keep running while the line rotates; the LED chase pauses for these 3 seconds.</li>
+<li><b>Other behaviour.</b> The start screen is the C64 style banner and READY. The LEDs chase with a 200 ms step, and every character typed on the serial terminal (115200 baud) is also written on the screen.</li>
+<li><b>Size.</b> The firmware is 7880 bytes (code, constants and data 7880 bytes; with heap and stack it needs 11048 bytes), so it fits the 16 KB system memory.</li>
+</ul><h2>Licence</h2>
+<p>MIT licence, copyright (c) 2026 JVos (full text in doc/EULA.txt of the package). The C64 style font table font8x8_c64.h was generated by the author for an OLED project and is not derived from the Commodore 64 character ROM. The Standard font was created manually by the author, in similarity to the C64 style font, and is not taken from any third-party font table. The IP is used with Lattice Propel and Lattice Radiant, which have their own licence terms.</p>
+<h2>7. Verification</h2>
+<p>The package was checked with a self-checking Questa testbench (sim/tb_dvi_mon1.v): ID and reset values, TXBUF and SEND,
+CHAR, CR, LF, wrap at column 80, scroll by LF and by wrap, reserved codes, 80-character transfer, colour register and colour output, overrun and its clear,
+CLEAR, a captured video frame (glyph pixels of two characters, cursor cell, display off, pixel count per frame for each video mode) and the TMDS clock lane.</p>
+</body>
+</html>

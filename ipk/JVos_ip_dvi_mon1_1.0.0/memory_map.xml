@@ -1,0 +1,664 @@
+
+<lsccip:memoryMaps xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <lsccip:memoryMap>
+        <lsccip:name>DVI_MON1</lsccip:name>
+        <lsccip:displayName>DVI_MON1</lsccip:displayName>
+        <lsccip:description>dvi_mon1 register map</lsccip:description>
+        <lsccip:addressBlock>
+            <lsccip:name>Registers</lsccip:name>
+            <lsccip:displayName>Registers</lsccip:displayName>
+            <lsccip:description>APB registers</lsccip:description>
+            <lsccip:baseAddress>0</lsccip:baseAddress>
+            <lsccip:range>256</lsccip:range>
+            <lsccip:width>32</lsccip:width>
+            <lsccip:register>
+                <lsccip:name>ID</lsccip:name>
+                <lsccip:displayName>ID</lsccip:displayName>
+                <lsccip:description>Constant 0x44564D31 (DVM1)</lsccip:description>
+                <lsccip:addressOffset>0x0</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>read-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>ID</lsccip:name>
+                    <lsccip:displayName>ID</lsccip:displayName>
+                    <lsccip:description>IP identification</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>STATUS</lsccip:name>
+                <lsccip:displayName>STATUS</lsccip:displayName>
+                <lsccip:description>BUSY, OVERRUN (write 1 to clear), VBLANK, LOCK</lsccip:description>
+                <lsccip:addressOffset>0x4</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>BUSY</lsccip:name>
+                    <lsccip:displayName>BUSY</lsccip:displayName>
+                    <lsccip:description>Character engine is working; writes to CURSOR, COMMAND, SEND, CHAR and TXBUF are ignored</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>OVERRUN</lsccip:name>
+                    <lsccip:displayName>OVERRUN</lsccip:displayName>
+                    <lsccip:description>A guarded write arrived while BUSY (write 1 to clear)</lsccip:description>
+                    <lsccip:bitOffset>1</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>VBLANK</lsccip:name>
+                    <lsccip:displayName>VBLANK</lsccip:displayName>
+                    <lsccip:description>Video is in vertical blanking</lsccip:description>
+                    <lsccip:bitOffset>2</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>LOCK</lsccip:name>
+                    <lsccip:displayName>LOCK</lsccip:displayName>
+                    <lsccip:description>Video PLL is locked</lsccip:description>
+                    <lsccip:bitOffset>3</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>CONTROL</lsccip:name>
+                <lsccip:displayName>CONTROL</lsccip:displayName>
+                <lsccip:description>Display, cursor and blink enable, reset 0x7</lsccip:description>
+                <lsccip:addressOffset>0x8</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DISP_EN</lsccip:name>
+                    <lsccip:displayName>DISP_EN</lsccip:displayName>
+                    <lsccip:description>1 = show text, 0 = black screen</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>CURSOR_EN</lsccip:name>
+                    <lsccip:displayName>CURSOR_EN</lsccip:displayName>
+                    <lsccip:description>1 = show the block cursor</lsccip:description>
+                    <lsccip:bitOffset>1</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>CURSOR_BLINK</lsccip:name>
+                    <lsccip:displayName>CURSOR_BLINK</lsccip:displayName>
+                    <lsccip:description>1 = cursor blinks, 0 = steady</lsccip:description>
+                    <lsccip:bitOffset>2</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>CURSOR</lsccip:name>
+                <lsccip:displayName>CURSOR</lsccip:displayName>
+                <lsccip:description>Cursor position, out of range values are clamped</lsccip:description>
+                <lsccip:addressOffset>0xC</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>COL</lsccip:name>
+                    <lsccip:displayName>COL</lsccip:displayName>
+                    <lsccip:description>Column 0..COLS-1 (0..119, 0..79 or 0..39)</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>7</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>ROW</lsccip:name>
+                    <lsccip:displayName>ROW</lsccip:displayName>
+                    <lsccip:description>Row 0..ROWS-1 (0..74, 0..59 or 0..29)</lsccip:description>
+                    <lsccip:bitOffset>8</lsccip:bitOffset>
+                    <lsccip:bitWidth>7</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>COMMAND</lsccip:name>
+                <lsccip:displayName>COMMAND</lsccip:displayName>
+                <lsccip:description>CLEAR and HOME</lsccip:description>
+                <lsccip:addressOffset>0x10</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>CLEAR</lsccip:name>
+                    <lsccip:displayName>CLEAR</lsccip:displayName>
+                    <lsccip:description>Blank the screen, cursor and scroll to home</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>HOME</lsccip:name>
+                    <lsccip:displayName>HOME</lsccip:displayName>
+                    <lsccip:description>Cursor to column 0, row 0</lsccip:description>
+                    <lsccip:bitOffset>1</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>SEND</lsccip:name>
+                <lsccip:displayName>SEND</lsccip:displayName>
+                <lsccip:description>Write N (1..80): process the first N bytes of TXBUF</lsccip:description>
+                <lsccip:addressOffset>0x14</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>LEN</lsccip:name>
+                    <lsccip:displayName>LEN</lsccip:displayName>
+                    <lsccip:description>Number of bytes, 80 maximum; read returns the last N</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>7</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>CHAR</lsccip:name>
+                <lsccip:displayName>CHAR</lsccip:displayName>
+                <lsccip:description>Send one character</lsccip:description>
+                <lsccip:addressOffset>0x18</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>CHAR</lsccip:name>
+                    <lsccip:displayName>CHAR</lsccip:displayName>
+                    <lsccip:description>ASCII code</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>8</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>SCROLL</lsccip:name>
+                <lsccip:displayName>SCROLL</lsccip:displayName>
+                <lsccip:description>Scroll offset</lsccip:description>
+                <lsccip:addressOffset>0x1C</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>TOP</lsccip:name>
+                    <lsccip:displayName>TOP</lsccip:displayName>
+                    <lsccip:description>Frame buffer row shown on the first text line</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>7</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>COLOR</lsccip:name>
+                <lsccip:displayName>COLOR</lsccip:displayName>
+                <lsccip:description>Character (foreground) and background colour, RGB565 each, reset value set by the IP options (default 0x000007E0, green on black)</lsccip:description>
+                <lsccip:addressOffset>0x20</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>FG</lsccip:name>
+                    <lsccip:displayName>FG</lsccip:displayName>
+                    <lsccip:description>Foreground RGB565: red [15:11], green [10:5], blue [4:0]</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>16</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>BG</lsccip:name>
+                    <lsccip:displayName>BG</lsccip:displayName>
+                    <lsccip:description>Background RGB565: red [31:27], green [26:21], blue [20:16]</lsccip:description>
+                    <lsccip:bitOffset>16</lsccip:bitOffset>
+                    <lsccip:bitWidth>16</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>INFO</lsccip:name>
+                <lsccip:displayName>INFO</lsccip:displayName>
+                <lsccip:description>Build options of the IP: screen geometry and font</lsccip:description>
+                <lsccip:addressOffset>0x24</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>read-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>COLS</lsccip:name>
+                    <lsccip:displayName>COLS</lsccip:displayName>
+                    <lsccip:description>Characters per row (120, 80 or 40)</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>8</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>ROWS</lsccip:name>
+                    <lsccip:displayName>ROWS</lsccip:displayName>
+                    <lsccip:description>Character rows (75, 60 or 30)</lsccip:description>
+                    <lsccip:bitOffset>8</lsccip:bitOffset>
+                    <lsccip:bitWidth>8</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>PIX_DOUBLE</lsccip:name>
+                    <lsccip:displayName>PIX_DOUBLE</lsccip:displayName>
+                    <lsccip:description>1 = 40 x 30 characters, every font pixel is 2 x 2 screen pixels</lsccip:description>
+                    <lsccip:bitOffset>16</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>FONT_C64</lsccip:name>
+                    <lsccip:displayName>FONT_C64</lsccip:displayName>
+                    <lsccip:description>1 = C64 style font, 0 = standard font</lsccip:description>
+                    <lsccip:bitOffset>17</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>HIRES</lsccip:name>
+                    <lsccip:displayName>HIRES</lsccip:displayName>
+                    <lsccip:description>1 = 120 x 75 characters, 960 x 600 @ 60 Hz video (pixel clock 42 MHz)</lsccip:description>
+                    <lsccip:bitOffset>18</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF0</lsccip:name>
+                <lsccip:displayName>TXBUF0</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 0, bytes 0..3, little endian</lsccip:description>
+                <lsccip:addressOffset>0x40</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF1</lsccip:name>
+                <lsccip:displayName>TXBUF1</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 1, bytes 4..7, little endian</lsccip:description>
+                <lsccip:addressOffset>0x44</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF2</lsccip:name>
+                <lsccip:displayName>TXBUF2</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 2, bytes 8..11, little endian</lsccip:description>
+                <lsccip:addressOffset>0x48</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF3</lsccip:name>
+                <lsccip:displayName>TXBUF3</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 3, bytes 12..15, little endian</lsccip:description>
+                <lsccip:addressOffset>0x4C</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF4</lsccip:name>
+                <lsccip:displayName>TXBUF4</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 4, bytes 16..19, little endian</lsccip:description>
+                <lsccip:addressOffset>0x50</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF5</lsccip:name>
+                <lsccip:displayName>TXBUF5</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 5, bytes 20..23, little endian</lsccip:description>
+                <lsccip:addressOffset>0x54</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF6</lsccip:name>
+                <lsccip:displayName>TXBUF6</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 6, bytes 24..27, little endian</lsccip:description>
+                <lsccip:addressOffset>0x58</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF7</lsccip:name>
+                <lsccip:displayName>TXBUF7</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 7, bytes 28..31, little endian</lsccip:description>
+                <lsccip:addressOffset>0x5C</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF8</lsccip:name>
+                <lsccip:displayName>TXBUF8</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 8, bytes 32..35, little endian</lsccip:description>
+                <lsccip:addressOffset>0x60</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF9</lsccip:name>
+                <lsccip:displayName>TXBUF9</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 9, bytes 36..39, little endian</lsccip:description>
+                <lsccip:addressOffset>0x64</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF10</lsccip:name>
+                <lsccip:displayName>TXBUF10</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 10, bytes 40..43, little endian</lsccip:description>
+                <lsccip:addressOffset>0x68</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF11</lsccip:name>
+                <lsccip:displayName>TXBUF11</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 11, bytes 44..47, little endian</lsccip:description>
+                <lsccip:addressOffset>0x6C</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF12</lsccip:name>
+                <lsccip:displayName>TXBUF12</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 12, bytes 48..51, little endian</lsccip:description>
+                <lsccip:addressOffset>0x70</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF13</lsccip:name>
+                <lsccip:displayName>TXBUF13</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 13, bytes 52..55, little endian</lsccip:description>
+                <lsccip:addressOffset>0x74</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF14</lsccip:name>
+                <lsccip:displayName>TXBUF14</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 14, bytes 56..59, little endian</lsccip:description>
+                <lsccip:addressOffset>0x78</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF15</lsccip:name>
+                <lsccip:displayName>TXBUF15</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 15, bytes 60..63, little endian</lsccip:description>
+                <lsccip:addressOffset>0x7C</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF16</lsccip:name>
+                <lsccip:displayName>TXBUF16</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 16, bytes 64..67, little endian</lsccip:description>
+                <lsccip:addressOffset>0x80</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF17</lsccip:name>
+                <lsccip:displayName>TXBUF17</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 17, bytes 68..71, little endian</lsccip:description>
+                <lsccip:addressOffset>0x84</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF18</lsccip:name>
+                <lsccip:displayName>TXBUF18</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 18, bytes 72..75, little endian</lsccip:description>
+                <lsccip:addressOffset>0x88</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>TXBUF19</lsccip:name>
+                <lsccip:displayName>TXBUF19</lsccip:displayName>
+                <lsccip:description>Transmit buffer word 19, bytes 76..79, little endian</lsccip:description>
+                <lsccip:addressOffset>0x8C</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>write-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Four ASCII characters</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>32</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>write-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+        </lsccip:addressBlock>
+    </lsccip:memoryMap>
+</lsccip:memoryMaps>

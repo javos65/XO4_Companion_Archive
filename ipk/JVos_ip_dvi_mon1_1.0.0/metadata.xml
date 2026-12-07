@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<lsccip:ip xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip" xmlns:xi="http://www.w3.org/2001/XInclude" version="2.0" platform="Propel" platform_version="2026.1">
+    <lsccip:general>
+        <lsccip:vendor>JVos</lsccip:vendor>
+        <lsccip:library>ip</lsccip:library>
+        <lsccip:name>dvi_mon1</lsccip:name>
+        <lsccip:display_name>dvi_mon1</lsccip:display_name>
+        <lsccip:version>1.0.0</lsccip:version>
+        <lsccip:category />
+        <lsccip:keywords>DVI TMDS text monitor 80x60 or 40x30 character display</lsccip:keywords>
+        <lsccip:type>DVI text monitor</lsccip:type>
+        <lsccip:instantiatedOnce>true</lsccip:instantiatedOnce>
+        <lsccip:min_radiant_version>2026.1</lsccip:min_radiant_version>
+        <lsccip:min_esi_version>2026.1</lsccip:min_esi_version>
+        <lsccip:supported_products>
+            <lsccip:supported_family name="LFMXO4" />
+        </lsccip:supported_products>
+        <lsccip:supported_platforms>
+            <lsccip:supported_platform name="esi" />
+            <lsccip:supported_platform name="radiant" />
+        </lsccip:supported_platforms>
+    </lsccip:general>
+    <lsccip:settings>
+        <lsccip:setting id="SCREEN_SIZE"
+                        type="input"
+                        value_type="string"
+                        conn_mod="dvi_mon1"
+                        editable="True"
+                        hidden="False"
+                        title="Screen size (characters)"
+                        default="80x60"
+                        options="['80x60','40x30','90x60']"
+                        output_formatter="str"
+                        group1="General"
+                        group2="Display"
+         />
+        <lsccip:setting id="FONT_TYPE"
+                        type="input"
+                        value_type="string"
+                        conn_mod="dvi_mon1"
+                        editable="True"
+                        hidden="False"
+                        title="Font type"
+                        default="Standard"
+                        options="['Standard','C64 style']"
+                        output_formatter="str"
+                        group1="General"
+                        group2="Display"
+         />
+        <lsccip:setting id="TEXT_COLOR"
+                        type="input"
+                        value_type="string"
+                        conn_mod="dvi_mon1"
+                        editable="True"
+                        hidden="False"
+                        title="Text color"
+                        default="Green"
+                        options="['Green','Amber','White','Red','Blue','Light Blue','Black']"
+                        drc="check_colors(TEXT_COLOR, BG_COLOR)"
+                        output_formatter="str"
+                        group1="General"
+                        group2="Colors"
+         />
+        <lsccip:setting id="BG_COLOR"
+                        type="input"
+                        value_type="string"
+                        conn_mod="dvi_mon1"
+                        editable="True"
+                        hidden="False"
+                        title="Background color"
+                        default="Black"
+                        options="['Black','Amber','White','Red','Blue','Light Blue','Green']"
+                        drc="check_colors(TEXT_COLOR, BG_COLOR)"
+                        output_formatter="str"
+                        group1="General"
+                        group2="Colors"
+         />
+        <lsccip:setting id="HIRES"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="0"
+                        value_expr="screen_is_hires(SCREEN_SIZE)"
+                        hidden="True"
+                        editable="False"
+         />
+        <lsccip:setting id="PIX_DOUBLE"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="0"
+                        value_expr="screen_is_double(SCREEN_SIZE)"
+                        hidden="True"
+                        editable="False"
+         />
+        <lsccip:setting id="FONT_C64"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="0"
+                        value_expr="font_is_c64(FONT_TYPE)"
+                        hidden="True"
+                        editable="False"
+         />
+        <lsccip:setting id="FG565"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="2016"
+                        value_expr="color_to_rgb565(TEXT_COLOR)"
+                        hidden="True"
+                        editable="False"
+         />
+        <lsccip:setting id="BG565"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="0"
+                        value_expr="color_to_rgb565(BG_COLOR)"
+                        hidden="True"
+                        editable="False"
+         />
+    </lsccip:settings>
+    <lsccip:ports>
+        <lsccip:port name="clk_i"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="rst_n_i"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="PSEL"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PENABLE"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PADDR"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+                     range="(7,0)"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PWRITE"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PWDATA"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+                     range="(31,0)"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PRDATA"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+                     range="(31,0)"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PREADY"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="PSLVERR"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+                     bus_interface="APB"
+         />
+        <lsccip:port name="clk_pix_i"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="clk_ser_i"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="pll_lock_i"
+                     dir="in"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="tmds_clk_p_o"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="tmds_clk_n_o"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+         />
+        <lsccip:port name="tmds_d_p_o"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+                     range="(2,0)"
+         />
+        <lsccip:port name="tmds_d_n_o"
+                     dir="out"
+                     conn_mod="dvi_mon1"
+                     range="(2,0)"
+         />
+    </lsccip:ports>
+    <lsccip:outFileConfigs>
+        <lsccip:fileConfig name="wrapper" rtl_seq="dvi_mon1_font.v;dvi_mon1_font_c64.v;dvi_mon1_timing.v;dvi_mon1_tmds_enc.v;dvi_mon1_tmds_ser.v;dvi_mon1_fb.v;dvi_mon1_core.v;dvi_mon1_vid.v;dvi_mon1.v" />
+    </lsccip:outFileConfigs>
+    <xi:include parse="xml" href="bus_interface.xml" />
+    <xi:include parse="xml" href="memory_map.xml" />
+</lsccip:ip>
