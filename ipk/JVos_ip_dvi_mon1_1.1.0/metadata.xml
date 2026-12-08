@@ -5,9 +5,9 @@
         <lsccip:library>ip</lsccip:library>
         <lsccip:name>dvi_mon1</lsccip:name>
         <lsccip:display_name>dvi_mon1</lsccip:display_name>
-        <lsccip:version>1.0.0</lsccip:version>
+        <lsccip:version>1.1.0</lsccip:version>
         <lsccip:category />
-        <lsccip:keywords>DVI TMDS text monitor 80x60 or 40x30 character display</lsccip:keywords>
+        <lsccip:keywords>DVI TMDS text monitor 80x60, 40x30, 90x60 or 70x50 (with border) character display</lsccip:keywords>
         <lsccip:type>DVI text monitor</lsccip:type>
         <lsccip:instantiatedOnce>true</lsccip:instantiatedOnce>
         <lsccip:min_radiant_version>2026.1</lsccip:min_radiant_version>
@@ -29,7 +29,7 @@
                         hidden="False"
                         title="Screen size (characters)"
                         default="80x60"
-                        options="['80x60','40x30','90x60']"
+                        options="['80x60','40x30','90x60','70x50']"
                         output_formatter="str"
                         group1="General"
                         group2="Display"
@@ -74,6 +74,37 @@
                         output_formatter="str"
                         group1="General"
                         group2="Colors"
+         />
+        <lsccip:setting id="BORDER_COLOR"
+                        type="input"
+                        value_type="string"
+                        conn_mod="dvi_mon1"
+                        editable="True"
+                        hidden="False"
+                        title="Border color, reset value (screen size 70x50 only)"
+                        default="Black"
+                        options="['Black','Amber','White','Red','Blue','Light Blue','Green']"
+                        output_formatter="str"
+                        group1="General"
+                        group2="Colors"
+         />
+        <lsccip:setting id="BORDER"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="0"
+                        value_expr="screen_is_border(SCREEN_SIZE)"
+                        hidden="True"
+                        editable="False"
+         />
+        <lsccip:setting id="BORD565"
+                        type="param"
+                        value_type="int"
+                        conn_mod="dvi_mon1"
+                        default="0"
+                        value_expr="color_to_rgb565(BORDER_COLOR)"
+                        hidden="True"
+                        editable="False"
          />
         <lsccip:setting id="HIRES"
                         type="param"

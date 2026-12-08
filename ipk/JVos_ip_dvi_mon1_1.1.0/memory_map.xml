@@ -256,7 +256,7 @@
                 <lsccip:field>
                     <lsccip:name>COLS</lsccip:name>
                     <lsccip:displayName>COLS</lsccip:displayName>
-                    <lsccip:description>Characters per row (120, 80 or 40)</lsccip:description>
+                    <lsccip:description>Characters per row (90, 80, 70 or 40)</lsccip:description>
                     <lsccip:bitOffset>0</lsccip:bitOffset>
                     <lsccip:bitWidth>8</lsccip:bitWidth>
                     <lsccip:volatile>false</lsccip:volatile>
@@ -265,7 +265,7 @@
                 <lsccip:field>
                     <lsccip:name>ROWS</lsccip:name>
                     <lsccip:displayName>ROWS</lsccip:displayName>
-                    <lsccip:description>Character rows (75, 60 or 30)</lsccip:description>
+                    <lsccip:description>Character rows (60, 50 or 30)</lsccip:description>
                     <lsccip:bitOffset>8</lsccip:bitOffset>
                     <lsccip:bitWidth>8</lsccip:bitWidth>
                     <lsccip:volatile>false</lsccip:volatile>
@@ -292,11 +292,38 @@
                 <lsccip:field>
                     <lsccip:name>HIRES</lsccip:name>
                     <lsccip:displayName>HIRES</lsccip:displayName>
-                    <lsccip:description>1 = 120 x 75 characters, 960 x 600 @ 60 Hz video (pixel clock 42 MHz)</lsccip:description>
+                    <lsccip:description>1 = 90 x 60 characters, 720 x 480 @ 60 Hz video (pixel clock 27 MHz)</lsccip:description>
                     <lsccip:bitOffset>18</lsccip:bitOffset>
                     <lsccip:bitWidth>1</lsccip:bitWidth>
                     <lsccip:volatile>false</lsccip:volatile>
                     <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+                <lsccip:field>
+                    <lsccip:name>BORDER</lsccip:name>
+                    <lsccip:displayName>BORDER</lsccip:displayName>
+                    <lsccip:description>1 = 70 x 50 characters inside a 40 pixel passive border (640 x 480 video)</lsccip:description>
+                    <lsccip:bitOffset>19</lsccip:bitOffset>
+                    <lsccip:bitWidth>1</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>BORDER</lsccip:name>
+                <lsccip:displayName>BORDER</lsccip:displayName>
+                <lsccip:description>Border colour of the 70x50 screen, RGB565; reset value is the IP option Border color; no effect on the other screen sizes</lsccip:description>
+                <lsccip:addressOffset>0x28</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>false</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>RGB565</lsccip:name>
+                    <lsccip:displayName>RGB565</lsccip:displayName>
+                    <lsccip:description>Border RGB565: red [15:11], green [10:5], blue [4:0]</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>16</lsccip:bitWidth>
+                    <lsccip:volatile>false</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
                 </lsccip:field>
             </lsccip:register>
             <lsccip:register>

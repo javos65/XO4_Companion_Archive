@@ -1,4 +1,4 @@
-dvi_mon1 IP, version 1.0.0
+dvi_mon1 IP, version 1.1.0
 
 MIT License
 

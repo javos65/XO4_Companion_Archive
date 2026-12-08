@@ -14,9 +14,11 @@
 module dvi_mon1 #(
     parameter HIRES       = 0,             // 1 = 720 x 480 @ 60 Hz, 90 x 60 characters (pixel clock 27 MHz, serial clock 135 MHz)
     parameter PIX_DOUBLE = 0,             // 0 = 80 x 60 characters, 1 = 40 x 30 characters (double pixels)
+    parameter BORDER     = 0,             // 1 = 70 x 50 characters in a 560 x 400 window, 40 pixel passive border (640 x 480 video)
     parameter FONT_C64   = 0,             // 0 = standard font, 1 = C64 style font
     parameter [15:0] FG565 = 16'h07E0,    // character colour, RGB565 (default green)
-    parameter [15:0] BG565 = 16'h0000     // background colour, RGB565 (default black)
+    parameter [15:0] BG565 = 16'h0000,    // background colour, RGB565 (default black)
+    parameter [15:0] BORD565 = 16'h0000   // border colour, RGB565 (BORDER = 1 only, default black)
 ) (
     input  wire        clk_i,          // APB / CPU clock
     input  wire        rst_n_i,        // active low reset, clk_i domain
@@ -73,8 +75,9 @@ module dvi_mon1 #(
     wire [6:0]  cur_x;
     wire [6:0]  cur_y, top;
     wire [31:0] color;
+    wire [15:0] border_c;
 
-    dvi_mon1_core #(.HIRES(HIRES), .PIX_DOUBLE(PIX_DOUBLE), .FONT_C64(FONT_C64), .FG565(FG565), .BG565(BG565)) u_core (
+    dvi_mon1_core #(.HIRES(HIRES), .PIX_DOUBLE(PIX_DOUBLE), .BORDER(BORDER), .FONT_C64(FONT_C64), .FG565(FG565), .BG565(BG565), .BORD565(BORD565)) u_core (
         .clk_i      (clk_i),
         .rst_n_i    (rst_n_i),
         .PSEL       (PSEL),
@@ -96,14 +99,15 @@ module dvi_mon1 #(
         .cur_x_o    (cur_x),
         .cur_y_o    (cur_y),
         .top_o      (top),
-        .color_o    (color)
+        .color_o    (color),
+        .border_o   (border_c)
     );
 
     // ------------------------------------------------------- frame buffer
     wire [13:0] fb_raddr;
     wire [7:0]  fb_rdata;
 
-    dvi_mon1_fb #(.DEPTH(HIRES ? 5400 : (PIX_DOUBLE ? 1200 : 4800))) u_fb (
+    dvi_mon1_fb #(.DEPTH(HIRES ? 5400 : (BORDER ? 3500 : (PIX_DOUBLE ? 1200 : 4800)))) u_fb (
         .wclk  (clk_i),
         .we    (fb_we),
         .waddr (fb_waddr),
@@ -117,7 +121,7 @@ module dvi_mon1 #(
     wire       de, hs_n, vs_n;
     wire [7:0] r, g, b;
 
-    dvi_mon1_vid #(.HIRES(HIRES), .PIX_DOUBLE(PIX_DOUBLE), .FONT_C64(FONT_C64), .FG565(FG565), .BG565(BG565)) u_vid (
+    dvi_mon1_vid #(.HIRES(HIRES), .PIX_DOUBLE(PIX_DOUBLE), .BORDER(BORDER), .FONT_C64(FONT_C64), .FG565(FG565), .BG565(BG565), .BORD565(BORD565)) u_vid (
         .clk_pix_i   (clk_pix_i),
         .rst_pix_i   (rst_pix),
         .disp_en_i   (disp_en),
@@ -127,6 +131,7 @@ module dvi_mon1 #(
         .cur_y_i     (cur_y),
         .top_i       (top),
         .color_i     (color),
+        .border_i    (border_c),
         .fb_raddr_o  (fb_raddr),
         .fb_rdata_i  (fb_rdata),
         .de_o        (de),

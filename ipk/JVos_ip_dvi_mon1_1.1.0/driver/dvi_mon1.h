@@ -1,5 +1,5 @@
 /*
- * dvi_mon1.h - BSP driver for the DVI_Mon1 IP (80 x 60, 40 x 30 or 90 x 60 text monitor on DVI)
+ * dvi_mon1.h - BSP driver for the DVI_Mon1 IP (80 x 60, 40 x 30, 90 x 60 or 70 x 50 text monitor on DVI)
  *
  * Register map (APB, 32-bit words, see sys_platform.h for the base address):
  *  0x00 ID       RO  0x44564D31
@@ -56,7 +56,8 @@
 #define DVI_MON1_REG_CHAR      0x18u
 #define DVI_MON1_REG_SCROLL    0x1Cu
 #define DVI_MON1_REG_COLOR     0x20u
-#define DVI_MON1_REG_INFO      0x24u            /* [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 font, [18] 90x60 mode */
+#define DVI_MON1_REG_INFO      0x24u            /* [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 font, [18] 90x60 mode, [19] 70x50 mode with border */
+#define DVI_MON1_REG_BORDER    0x28u            /* [15:0] border colour RGB565 (70x50 screen only) */
 #define DVI_MON1_REG_TXBUF     0x40u
 
 #define DVI_MON1_ID_VALUE      0x44564D31u
@@ -120,6 +121,7 @@ typedef struct {
     unsigned rows;                       /* character rows (60 or 30) */
     int      pix_double;                 /* 1 = 40 x 30 screen, double pixels */
     int      font_c64;                   /* 1 = C64 style font */
+    int      border;                     /* 1 = 70 x 50 screen inside a passive border */
 } dvi_mon1_t;
 
 /* ---- register access ---- */
@@ -145,6 +147,8 @@ int      dvi_mon1_set_colors(const dvi_mon1_t *d, uint16_t fg, uint16_t bg);   /
 int      dvi_mon1_set_fg(const dvi_mon1_t *d, uint16_t fg);
 int      dvi_mon1_set_bg(const dvi_mon1_t *d, uint16_t bg);
 uint32_t dvi_mon1_get_colors(const dvi_mon1_t *d);                              /* bg in [31:16], fg in [15:0] */
+int      dvi_mon1_set_border(const dvi_mon1_t *d, uint16_t rgb565);             /* border colour of the 70x50 screen (no effect on other sizes) */
+uint16_t dvi_mon1_get_border(const dvi_mon1_t *d);
 
 /* ---- cursor ---- */
 int      dvi_mon1_clear(const dvi_mon1_t *d);                              /* blank screen, cursor home */

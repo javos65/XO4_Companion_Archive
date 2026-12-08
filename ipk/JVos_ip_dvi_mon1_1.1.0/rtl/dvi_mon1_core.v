@@ -13,8 +13,9 @@
 //                     N = 0 is ignored, N > 80 is limited to 80; read returns the last N
 //   0x18 CHAR     WO  [7:0] send one character (same as a TXBUF[0] write plus SEND = 1)
 //   0x20 COLOR    RW  [15:0] foreground (character) RGB565, [31:16] background RGB565; reset 0x000007E0 (green on black)
-//   0x24 INFO     RO  [7:0] columns, [15:8] rows, [16] 1 = 40x30 double pixel mode, [17] 1 = C64 style font, [18] 1 = 90x60 (720x480) mode
-//   0x1C SCROLL   RO  [6:0] TOP, frame buffer row that is shown on the first text line
+//   0x24 INFO     RO  [7:0] columns, [15:8] rows, [16] 1 = 40x30 double pixel mode, [17] 1 = C64 style font, [18] 1 = 90x60 (720x480) mode, [19] 1 = 70x50 mode with border
+//   0x28 BORDER   RW  [15:0] border colour RGB565 (70x50 screen only, no effect on the other sizes); reset = IP option Border color
+//   0x1C SCROLL  RO  [6:0] TOP, frame buffer row that is shown on the first text line
 //   0x40..0x8F TXBUF  WO  20 words, byte i is bits [8*(i%4)+7 : 8*(i%4)] of word i/4 (little endian)
 // While BUSY = 1 every write to CURSOR, COMMAND, SEND, CHAR and TXBUF is ignored and sets OVERRUN.
 //
@@ -25,9 +26,11 @@
 module dvi_mon1_core #(
     parameter HIRES       = 0,             // 1 = 90 x 60 characters (720 x 480 video)
     parameter PIX_DOUBLE = 0,             // 0 = 80 x 60 characters, 1 = 40 x 30 characters (double pixels)
+    parameter BORDER     = 0,             // 1 = 70 x 50 characters (text window inside a passive border)
     parameter FONT_C64   = 0,             // reported in the INFO register only
     parameter [15:0] FG565 = 16'h07E0,    // reset value of the character colour (RGB565)
-    parameter [15:0] BG565 = 16'h0000     // reset value of the background colour (RGB565)
+    parameter [15:0] BG565 = 16'h0000,    // reset value of the background colour (RGB565)
+    parameter [15:0] BORD565 = 16'h0000   // reset value of the border colour (RGB565, used by the 70x50 screen)
 ) (
     input  wire        clk_i,
     input  wire        rst_n_i,
@@ -57,13 +60,14 @@ module dvi_mon1_core #(
     output wire [6:0]  cur_x_o,
     output wire [6:0]  cur_y_o,
     output wire [6:0]  top_o,
-    output wire [31:0] color_o
+    output wire [31:0] color_o,
+    output wire [15:0] border_o
 );
 
     localparam [31:0] ID_VALUE = 32'h44564D31;
-    localparam integer COLS = HIRES ? 90 : (PIX_DOUBLE ? 40 : 80);
-    localparam integer ROWS = HIRES ? 60 : (PIX_DOUBLE ? 30 : 60);
-    localparam [31:0] INFO_VALUE = {14'd0, HIRES[0], FONT_C64[0], PIX_DOUBLE[0], ROWS[7:0], COLS[7:0]};
+    localparam integer COLS = HIRES ? 90 : (BORDER ? 70 : (PIX_DOUBLE ? 40 : 80));
+    localparam integer ROWS = HIRES ? 60 : (BORDER ? 50 : (PIX_DOUBLE ? 30 : 60));
+    localparam [31:0] INFO_VALUE = {12'd0, BORDER[0], HIRES[0], FONT_C64[0], PIX_DOUBLE[0], ROWS[7:0], COLS[7:0]};
 
     localparam [2:0] S_IDLE = 3'd0, S_FETCH = 3'd1, S_EXEC = 3'd2, S_SCRL = 3'd3, S_CLR = 3'd4;
 
@@ -77,6 +81,7 @@ module dvi_mon1_core #(
     reg [6:0]  top;
     reg        overrun;
     reg [31:0] color;                    // [15:0] foreground RGB565, [31:16] background RGB565
+    reg [15:0] border;                   // border colour RGB565 (70x50 screen)
     reg        disp_en, cur_en, cur_blink;
     reg [13:0] clr_addr;
     reg [13:0] clr_left;
@@ -90,6 +95,7 @@ module dvi_mon1_core #(
     assign cur_y_o     = cur_y;
     assign top_o       = top;
     assign color_o     = color;
+    assign border_o    = border;
 
     wire busy    = (state != S_IDLE);
     wire wr_acc  = PSEL & PENABLE & PWRITE;
@@ -113,6 +119,7 @@ module dvi_mon1_core #(
             6'h05:   PRDATA = {25'd0, len};
             6'h07:   PRDATA = {25'd0, top};
             6'h08:   PRDATA = color;
+            6'h0A:   PRDATA = {16'd0, border};
             default: PRDATA = 32'd0;
         endcase
     end
@@ -148,6 +155,7 @@ module dvi_mon1_core #(
             top       <= 7'd0;
             overrun   <= 1'b0;
             color     <= {BG565, FG565};      // default colours from the IP options
+            border    <= BORD565;
             disp_en   <= 1'b1;
             cur_en    <= 1'b1;
             cur_blink <= 1'b1;
@@ -168,6 +176,7 @@ module dvi_mon1_core #(
             end
 
             if (wr_acc && word_sel == 6'h08) color <= PWDATA;
+            if (wr_acc && word_sel == 6'h0A) border <= PWDATA[15:0];
 
             if (wr_guarded && busy) overrun <= 1'b1;
 

@@ -21,6 +21,11 @@ def screen_is_hires(screen_size):
     return 1 if str(screen_size).startswith("90") else 0
 
 
+def screen_is_border(screen_size):
+    """1 when the 70 x 50 characters screen with a 40 pixel passive border (640 x 480 video) is selected."""
+    return 1 if str(screen_size).startswith("70") else 0
+
+
 def screen_is_double(screen_size):
     """1 when the 40 x 30 (double pixel) screen is selected, 0 for 80 x 60."""
     return 1 if str(screen_size).startswith("40") else 0

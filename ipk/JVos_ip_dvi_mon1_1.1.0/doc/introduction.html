@@ -13,14 +13,14 @@ pre{padding:8px;overflow-x:auto}
 </head>
 <body>
 <h1>dvi_mon1: APB monochrome text monitor with DVI output</h1>
-<p>Version 1.0.0, device family LFMXO4. APB slave peripheral for Lattice Propel. It shows an 80 x 60, 40 x 30 or 90 x 60 character screen,
+<p>Version 1.1.0 (adds the 70x50 screen with a passive border, the Border color option and the BORDER register at 0x28; 1.0.0 had 80x60, 40x30 and 90x60), device family LFMXO4. APB slave peripheral for Lattice Propel. It shows an 80 x 60, 40 x 30, 90 x 60 or 70 x 50 (with border) character screen,
 green on black, as 640 x 480 @ 60 Hz DVI (TMDS). Software writes up to 80 characters (one full line) per transfer; the IP keeps the
 cursor, wraps lines, scrolls and renders the characters with an 8 x 8 font. The package contains the RTL, the register
 map and a BSP driver (section 6).</p>
 
 <h2>1. Features</h2>
 <ul>
-  <li>80 x 60, 40 x 30 or 90 x 60 characters (option), frame buffer of up to 5400 bytes in block RAM (dual clock: write on the APB clock, read on the pixel clock).</li>
+  <li>80 x 60, 40 x 30, 90 x 60 or 70 x 50 characters (option; 70 x 50 sits in a 40 pixel border of selectable colour on 640 x 480 video, 3500 byte frame buffer), frame buffer of up to 5400 bytes in block RAM (dual clock: write on the APB clock, read on the pixel clock).</li>
   <li>Font: 8 x 8 pixel cell, ASCII 0x20..0x7E, ink area at most 7 x 7 (the last column and the last row are spacing).
       Codes 0x00..0x1F and 0x7F and above are reserved; CR and LF are control codes.</li>
   <li>Green (0x00FF00) on black, block cursor (inverted cell) with optional blink (about 1.9 Hz).</li>
@@ -34,13 +34,14 @@ map and a BSP driver (section 6).</p>
 <h2>1a. IP options (set before the block is built)</h2>
 <table border="1" cellpadding="4">
 <tr><th>Option</th><th>Values (default first)</th><th>Effect</th></tr>
-<tr><td>Screen size</td><td>80x60, 40x30, 90x60</td><td>80x60: 640 x 480 video. 40x30: 640 x 480 video, every font pixel is 2 x 2 screen pixels (16 x 16 pixel cells, 320 x 240 effective pixels). 90x60: 720 x 480 video at 60 Hz (CEA-861 480p), 8 x 8 pixel cells. The video mode determines the PLL clocks, see the clock table below.</td></tr>
+<tr><td>Screen size</td><td>80x60, 40x30, 90x60, 70x50</td><td>80x60: 640 x 480 video. 40x30: 640 x 480 video, every font pixel is 2 x 2 screen pixels (16 x 16 pixel cells, 320 x 240 effective pixels). 90x60: 720 x 480 video at 60 Hz (CEA-861 480p), 8 x 8 pixel cells. 70x50: 640 x 480 video, 8 x 8 pixel cells, 560 x 400 pixel text window with a passive 40 pixel (5 character) border on every side; text, cursor and scrolling stay inside the window. The video mode determines the PLL clocks, see the clock table below.</td></tr>
+<tr><td>Border color</td><td>Black, Amber, White, Red, Blue, Light Blue, Green</td><td>Reset value of the border colour, used only with screen size 70x50 (ignored for the other sizes). Default black, like the background. The border is passive (no text, cursor or scrolling); software can change its colour at run time with the BORDER register (0x28, RGB565) or the driver function dvi_mon1_set_border().</td></tr>
 <tr><td>Font type</td><td>Standard, C64 style</td><td>8 x 8 font ROM; the C64 style font is generated from the 8x8 font table font8x8_c64.h supplied with the project</td></tr>
 <tr><td>Text color</td><td>Green, Amber, White, Red, Blue, Light Blue, Black</td><td>Reset value of COLOR[15:0] (RGB565): Green 0x07E0, Amber 0xFD40, White 0xFFFF, Red 0xF800, Blue 0x2973, Light Blue 0x737D, Black 0x0000</td></tr>
 <tr><td>Background color</td><td>Black, Amber, White, Red, Blue, Light Blue, Green</td><td>Reset value of COLOR[31:16]</td></tr>
 </table>
 <p>Design rule: the text colour and the background colour must differ (for example no black on black); the configuration dialog reports an error otherwise.
-The register INFO (0x24, read only) returns the build options: [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 style font, [18] 90x60 mode. The BSP driver reads it in dvi_mon1_init and stores it in dvi_mon1_t (cols, rows, pix_double, font_c64).</p>
+The register INFO (0x24, read only) returns the build options: [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 style font, [18] 90x60 mode, [19] 70x50 mode with border. The BSP driver reads it in dvi_mon1_init and stores it in dvi_mon1_t (cols, rows, pix_double, font_c64, border).</p>
 <p>Font note: the glyphs of [ and ] in the C64 style font were interchanged in the supplied source file and are corrected in this version.</p>
 <h2>2. Ports</h2>
 <table>
@@ -110,6 +111,8 @@ in the constraints; the pixel and serial clocks must be related (same PLL).</p>
 <tr><td>0x18</td><td>CHAR</td><td>WO</td><td>[7:0] send one character</td></tr>
 <tr><td>0x1C</td><td>SCROLL</td><td>RO</td><td>[6:0] TOP: frame buffer row that is shown on the first text line</td></tr>
 <tr><td>0x20</td><td>COLOR</td><td>RW</td><td>[15:0] character (foreground) colour, RGB565 (red [15:11], green [10:5], blue [4:0]); [31:16] background colour, RGB565. Reset 0x000007E0 = green on black. The new colours are taken over at the next vertical blanking, so a frame never changes colour half way.</td></tr>
+<tr><td>0x24</td><td>INFO</td><td>RO</td><td>Build options, see section 1a: [7:0] columns, [15:8] rows, [16] 40x30, [17] C64 font, [18] 90x60, [19] 70x50 with border</td></tr>
+<tr><td>0x28</td><td>BORDER</td><td>RW</td><td>[15:0] border colour, RGB565 (red [15:11], green [10:5], blue [4:0]); reset value is the IP option Border color (default black). Only the 70x50 screen has a border; for the other sizes the register can be written and read but has no effect. Like COLOR, the new value is taken over at the next vertical blanking.</td></tr>
 <tr><td>0x40 .. 0x8C</td><td>TXBUF0..19</td><td>WO</td><td>Transmit buffer, byte i is bits [8*(i mod 4)+7 : 8*(i mod 4)] of word i/4</td></tr>
 </table>
 <p>While BUSY = 1, every write to CURSOR, COMMAND, SEND, CHAR and TXBUF is ignored and sets OVERRUN. A transfer of 80 characters

@@ -9,12 +9,12 @@ Questa OEM edition). Work in an empty project folder. Ask for approval before ev
 
 Build, simulate, implement and program a RISC-V SoC on the **MachXO4 Companion board (LFMXO4-110HC-6BBG256I)**
 in Lattice Propel 2026.1.1 and Radiant 2026.1.1, with a **custom Propel IP "DVI_Mon1"**: an APB text monitor that
-drives a DVI monitor (640 x 480 @ 60 Hz, or 720 x 480 @ 60 Hz with the largest screen option) from the CSI connector J7 (through an HSTX-to-DVI adapter).
+drives a DVI monitor (640 x 480 @ 60 Hz; 720 x 480 @ 60 Hz with the 90x60 screen option; the 70x50 option shows 70 x 50 characters inside a passive border on the 640 x 480 picture) from the CSI connector J7 (through an HSTX-to-DVI adapter).
 The firmware shows a demo on the screen and on the serial terminal.
 
 ## 2. SoC
 
-- CPU: RISC-V nano (rv32i), 24 MHz, firmware in system memory (4096 x 32 bit, 16 KB at 0x0, EBR, initialised with the firmware .mem; the firmware needs 10488 bytes including a 256 byte heap and a 2560 byte stack, so 16 KB is enough and saves 16 block RAMs compared with 32 KB). Set ADDR_DEPTH 4096 on the system memory with propel_config_ip and the linker script MEMORY length to 0x4000.
+- CPU: RISC-V nano (rv32i), 24 MHz, firmware in system memory (4096 x 32 bit, 16 KB at 0x0, EBR, initialised with the firmware .mem; the firmware needs about 11120 bytes including data, a 256 byte heap and a 2560 byte stack, so 16 KB is enough and saves 16 block RAMs compared with 32 KB). Set ADDR_DEPTH 4096 on the system memory with propel_config_ip and the linker script MEMORY length to 0x4000.
 - Bus: AHB-Lite interconnect, AHBL-to-APB bridge, APB interconnect.
 - APB slaves: UART at 0x10000000 (115200 baud, 24 MHz system clock, FTDI USB serial), GPIO at 0x10000400 (4 LEDs),
   DVI_Mon1 at 0x10000800 (256 byte window).
@@ -23,7 +23,7 @@ The firmware shows a demo on the screen and on the serial terminal.
   pairs, one ODDR output cell per pin), LEDs and UART pins from the board schematic. The 24 MHz and the video clocks are asynchronous.
   Take pin names from the board schematic; do not guess them.
 
-## 3. IP DVI_Mon1 (JVos:ip:dvi_mon1:1.0.0)
+## 3. IP DVI_Mon1 (JVos:ip:dvi_mon1:1.1.0)
 
 Files: `rtl/dvi_mon1.v` (top), `dvi_mon1_core.v` (APB registers and character engine), `dvi_mon1_vid.v` (pixel pipeline),
 `dvi_mon1_timing.v`, `dvi_mon1_fb.v` (5400 x 8 at most, banks of 2048 x 8, dual clock block RAM, 14 bit addresses, write on clk_i, read on clk_pix_i),
@@ -44,7 +44,8 @@ Package as `.ipk` (zip with forward slashes) and install into `PropelIPLocal`.
 | 0x18 | CHAR | WO | one character |
 | 0x1C | SCROLL | RO | top row [6:0] |
 | 0x20 | COLOR | RW | [15:0] text RGB565, [31:16] background RGB565, reset from the options |
-| 0x24 | INFO | RO | [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 font, [18] 90x60 mode |
+| 0x24 | INFO | RO | [7:0] columns, [15:8] rows, [16] 40x30 mode, [17] C64 font, [18] 90x60 mode, [19] 70x50 mode with border |
+| 0x28 | BORDER | RW | [15:0] border RGB565 (70x50 only, no effect otherwise), reset from the option Border color; captured at vblank like COLOR (the capture word is 69 bits: border, colors, top, row, column) |
 | 0x40..0x8C | TXBUF0..19 | WO | four ASCII characters per word, up to 80 characters |
 
 Engine: CR, LF, printable 0x20..0x7E, wrap at the last column, scroll at the last row, writes while BUSY set OVERRUN and are ignored.
@@ -55,12 +56,19 @@ offset, wrap, frame buffer address, RAM data, font address, font data, color mux
 Block cursor inverts the cell. Cursor, scroll offset, enables and colors cross into the pixel domain only during vertical
 blanking and only when two consecutive samples agree; VBLANK and lock cross back through two flip-flops.
 In 40x30 mode every font pixel is 2 x 2 screen pixels (cell 16 x 16) and the screen has 40 x 30 characters.
+Option 70x50 (parameter BORDER = 1): 640 x 480 video (same clocks as 80x60), 8 x 8 cells, 70 x 50 characters in a 560 x 400 pixel window at x 40..599, y 40..439;
+the 40 pixel (5 character) frame around it is a passive border in the colour of the BORDER register. The text window coordinates are the screen
+coordinates minus 40 (subtract before the column and row split); a "border" flag travels down the 7 pipeline stages next to the pixel data, no frame buffer
+read is made in the border, and the colour mux selects the border colour when the flag is set. Frame buffer 3500 bytes. Cursor, wrap and scroll
+use COLS = 70 and ROWS = 50 (ring of 50 rows). `dvi_mon1_vid` has the parameter BORDER and the input `border_i`; `dvi_mon1_core` has BORDER, BORD565
+(reset value) and the output `border_o`; INFO bit 19 reports the mode.
 TMDS: blue channel carries HSYNC and VSYNC, standard DVI 1.0 8b/10b encoding, clock lane pattern 0000011111.
 
 ### Options (Propel settings, with hidden derived parameters)
 | Setting | Values (default first) | Hidden parameter |
 |---|---|---|
-| SCREEN_SIZE | 80x60, 40x30, 90x60 | PIX_DOUBLE 0 or 1 (40x30), HIRES 0 or 1 (90x60) |
+| SCREEN_SIZE | 80x60, 40x30, 90x60, 70x50 | PIX_DOUBLE 0 or 1 (40x30), HIRES 0 or 1 (90x60), BORDER 0 or 1 (70x50) |
+| BORDER_COLOR | Black, Amber, White, Red, Blue, Light Blue, Green (used for 70x50 only; the dropdown is always visible, title says so) | BORD565 (reset value of the BORDER register) |
 | FONT_TYPE | Standard, C64 style | FONT_C64 0 or 1 |
 | TEXT_COLOR | Green, Amber, White, Red, Blue, Light Blue, Black | FG565 |
 | BG_COLOR | Black, Amber, White, Red, Blue, Light Blue, Green | BG565 |
@@ -69,7 +77,7 @@ RGB565: Green 0x07E0, Amber 0xFD40, White 0xFFFF, Red 0xF800, Blue 0x2973, Light
 Settings use `type="input"`, `options="[...]"`; the derived values use `type="param"`, `hidden="True"`, `editable="False"`,
 `value_expr="function(SETTING)"` calling functions of `plugin/plugin.py`. The rule "text color must differ from the background
 color" is a `drc="check_colors(TEXT_COLOR, BG_COLOR)"` on both color settings, using `PluginUtil.post_error(...)`.
-The five hidden parameters are Verilog parameters of `dvi_mon1`, `_core` and `_vid`. Add `dvi_mon1_font_c64.v` to the
+The seven hidden parameters (HIRES, PIX_DOUBLE, BORDER, FONT_C64, FG565, BG565, BORD565) are Verilog parameters of `dvi_mon1`, `_core` and `_vid`. Add `dvi_mon1_font_c64.v` to the
 `rtl_seq` list of `metadata.xml`. Test the plugin functions with `ip_invoke_plugin_function`.
 
 ### Fonts
@@ -79,7 +87,7 @@ The five hidden parameters are Verilog parameters of `dvi_mon1`, `_core` and `_v
   confirm the licence of that file. Do not download or embed ROM images of commercial machines.
 
 ### Driver (BSP)
-`dvi_mon1_init` checks the ID, reads INFO into the instance (cols, rows, pix_double, font_c64) and keeps the option colors;
+`dvi_mon1_init` checks the ID, reads INFO into the instance (cols, rows, pix_double, font_c64, border); `dvi_mon1_set_border(d, rgb565)` / `dvi_mon1_get_border(d)` access the BORDER register and keeps the option colors;
 functions for display, cursor, colors (RGB565 constants including Black, White, Gray, Red, Green, Blue, Yellow, Cyan,
 Magenta, Orange, Amber, C64 Blue 0x2973, C64 Light Blue 0x737D), clear, home, set/get cursor, putc, write (any length,
 packed in 80 byte transfers), puts, printf, newline, puts_at, clear_line, wait_vblank, overrun helpers.
@@ -91,25 +99,25 @@ After each SGE generation, copy the driver files into the firmware BSP folder; a
 - UART polled with `uart_getc` (`blockingRx = 0`); printf goes to the UART (`-DLSCC_STDIO_UART_APB`,
   `--specs=picolibc.specs`, rv32i, ilp32, `-Os`). Every received character is also written on the DVI screen
   (CR/LF, backspace handled).
-- Start screen (C64 demo): blank row, centred banner "**** MACHXO4 COMPANION BOARD MONO MONITOR ****", centred info lines,
+- Start screen (C64 demo): blank row, centred banner "**** MACHXO4 COMPANION BOARD MONO MONITOR ****" (short banner when the screen has fewer than 80 columns), centred info lines (for 70x50: "70X50 CHARACTERS IN A 40 PIXEL BORDER", taken from the INFO register through dvi_mon1_t.border),
   "READY.", then a message every 5 seconds. Use shorter lines when the screen has 40 columns. An alternate demo (macro
   `DEMO_C64 = 0`) shows an 80 column ASCII logo of 8 lines, an empty row and a title line.
 - LEDs: chase pattern, step every 200 ms.
 
 ## 5. Verification
 
-- Self-checking testbench with `ifdef` options (`TB_PD`, `TB_FC`, `TB_AB`, `TB_HR`): ID, INFO, COLOR reset, print, CR/LF, wrap,
+- Self-checking testbench with `ifdef` options (`TB_PD`, `TB_FC`, `TB_AB`, `TB_HR`, `TB_BR` = 70x50 with a white border): ID, INFO, COLOR and BORDER reset, print, CR/LF, wrap,
   80 character transfer (80x60 only), overrun, scroll, clear, a captured video frame (pixels per frame of the mode, glyph reference of 'H' and 'i',
   cursor block, display off, color change), TMDS clock toggling. Run all combinations: 80x60 Standard, 40x30 Standard,
-  80x60 C64, 40x30 C64 with amber on blue, 90x60 Standard and C64 (clocks 135 MHz serial, 27 MHz pixel, 720 x 480 capture, 345600 pixels). Provide a simulation model of the `ODDRXE` cell in the testbench.
+  80x60 C64, 40x30 C64 with amber on blue, 90x60 Standard and C64 (clocks 135 MHz serial, 27 MHz pixel, 720 x 480 capture, 345600 pixels). 70x50 (`TB_BR`): glyphs and cursor offset by 40 pixels, the border ring of exactly 83200 pixels lit, window edges at x 599/600 and y 439/440, the border not changed by the COLOR register, and the BORDER register readback and a red border. Provide a simulation model of the `ODDRXE` cell in the testbench.
 - Radiant: build, then `validate_timing` on the implementation folder; require 0 failing endpoints at all corners.
-- Report LUT4, slice registers, block RAM and PLL use for each screen size (measured for 90x60 with the 16 KB system memory: 3440 LUT4, 1591 registers, 23 of 48 block RAMs, timing met; with 32 KB it was 3606 LUT4 and 39 block RAMs); for 90x60 the PLL outputs change to 27 MHz and 135 MHz. The ODDR serialiser cell limits the serial clock to 150 MHz (minimum pulse width), so the pixel clock must stay at or below 30 MHz (a 960 x 600 attempt with 210 MHz failed).
+- Report LUT4, slice registers, block RAM and PLL use for each screen size (measured for 70x50 with the 16 KB system memory and C64 font: 3489 LUT4, 1629 registers, 21 of 48 block RAMs, timing met with the BORDER register (3475, 1585 and 21 without it); measured for 90x60 with the 16 KB system memory: 3440 LUT4, 1591 registers, 23 of 48 block RAMs, timing met; with 32 KB it was 3606 LUT4 and 39 block RAMs); for 90x60 the PLL outputs change to 27 MHz and 135 MHz. The ODDR serialiser cell limits the serial clock to 150 MHz (minimum pulse width), so the pixel clock must stay at or below 30 MHz (a 960 x 600 attempt with 210 MHz failed).
 
 ## 6. Build order
 
 1. Write the IP sources and the font generator; simulate all combinations.
 2. Package the IP and make it available in `PropelIPLocal`. If the install tool does not return, copy the files
-   (metadata, XML, plugin, rtl, driver, doc) into `PropelIPLocal/JVos_ip_dvi_mon1_1.0.0` and check with `ip_get_parameters`.
+   (metadata, XML, plugin, rtl, driver, doc) into `PropelIPLocal/JVos_ip_dvi_mon1_<version>` and check with `ip_get_parameters`.
 3. Create the Propel session, build the SoC (CPU, memory, buses, UART, GPIO, two PLLs, reset, DVI_Mon1), set the IP options
    with `propel_config_ip`, generate, then SGE (BSP) and DGE (Radiant project files).
 4. Set the linker script memory length to match the system memory (0x4000 for 16 KB) and compile the firmware with a script; **verify that the ELF was rebuilt** (delete it first); convert to `.mem` with `bin2mem`.
@@ -125,25 +133,33 @@ After each SGE generation, copy the driver files into the firmware BSP folder; a
   before `e` or `n` inside double quotes is an escape (use single quotes or `[char]27` checks); in arrays of pairs, `+` between
   strings needs parentheses.
 - Propel session queues replay old commands: after a failed or changed configuration open a new session before the next execute.
-- `propel_config_ip` on an inherited instance resets parameters you do not restate; always pass all four options.
+- `propel_config_ip` on an inherited instance resets parameters you do not restate; always pass all five options (SCREEN_SIZE, FONT_TYPE, TEXT_COLOR, BG_COLOR, BORDER_COLOR).
 - The UTF-8 byte order mark makes Propel generate an uninitialised memory; always write `.mem` with `bin2mem`.
 - Without `-DLSCC_STDIO_UART_APB` the UART stays silent; without `--specs=picolibc.specs` at compile time the link fails.
 - `validate_topology` fails with an internal error in this environment; document it instead of retrying.
 - Keep only characters 0x20 to 0x7E in logo and message strings; check each logo line has exactly 80 characters.
-- The driver keeps DVI_MON1_MAX_COLS 120 and DVI_MON1_MAX_ROWS 75, masks row and scroll with 0x7F, and the clear-line buffer holds 120 blanks.
+- The driver keeps DVI_MON1_MAX_COLS 90 and DVI_MON1_MAX_ROWS 60 (the largest screen), masks row and scroll with 0x7F, and the clear-line buffer holds enough blanks for a full line.
+- Propel updates a block only to a new IP version: give every released change a new version number (metadata.xml, EULA, introduction, package name). If files of an installed version are refreshed by hand (PropelIPLocal, the project lib/JVos/ip/<inst>/<version>, the SGE BSP, the firmware BSP), reconfigure and regenerate the block afterwards and compare the copies with the source.
+- After a new IP version is installed, edit the IP path in the Radiant project file (dvi_mon.rdf, line with `.../lib/JVos/ip/dvi0/<version>/dvi0.ipx`); otherwise radiant_build fails at once with "IPX file not valid".
+- Create a new IP package with the Propel IP Packager (Tcl commands ipk_open, ipk_add_file, ipk_set_ip_info, ipk_drc, ipk_package; console ippackc.exe in propel/builder/rtf/bin/nt64), not with a hand made zip, unless the user agrees.
+- Some lattice-prompt calls (propel_session_open, bin2mem) hung once without any message. Check with Get-Process for a waiting propelbldc process instead of retrying; bin2mem can be replaced by writing the .mem directly (one hex word per line, little endian, ASCII without BOM).
+- Keep the documents in the project folder `doc` (this prompt is DVI_Mono1_Prompt.md); do not recreate a `docs` folder.
 - Never program the board without the user's explicit approval for that bitstream.
 
 ## 8. Deliverables
 
 IP package, simulation log (all combinations), Propel and Radiant projects, firmware and `.mem`, timing and resource
-summary for 80x60 and 40x30, a project report with diagrams, and this prompt.
+summary for all four screen sizes (80x60, 40x30, 90x60, 70x50), a project report with diagrams, and this prompt.
 
-## 8. Licence
+## 9. Licence
 
 The IP is released under the MIT licence, copyright (c) 2026 JVos. Put the full MIT text in doc/EULA.txt of the package, keep the note that the C64 style font table was generated by the author and is not derived from the Commodore 64 ROM, and that the Standard font was created manually by the author in similarity to it, and mention the licence in introduction.html.
 
 
-## 9. Demo firmware
+## 10. Demo firmware
 
-The demo in main.c sends 8 explanatory messages (which C function prints where: dvi_mon1_printf to the screen, printf to the UART, puts, putc, newline, set_cursor, puts_at, set_colors), one every 5 seconds. After every 10 messages toggle_colors() switches between white on blue and green on black. After every 5th message spinner_demo() rotates the characters / - \ | at one x,y cell with puts_at for 3 seconds. Compile with a script that captures the compiler output completely (do not cut it with Select-Object -First while the compiler runs: the object file may not be written). Flash programming uses a chain file with memory type Non Volatile Configuration Memory (FLASH), operation Erase,Program,Verify and the JedecChecksum from the .jed.
+The demo in main.c sends 8 explanatory messages (which C function prints where: dvi_mon1_printf to the screen, printf to the UART, puts, putc, newline, set_cursor, puts_at, set_colors), one every 5 seconds. After every 10 messages toggle_colors() switches between the IP option colours (light blue on blue for the 70x50 build) and green on black; with the 70x50 screen the border keeps its colour. The BORDER register (dvi_mon1_set_border) is not used by this demo. After every 5th message spinner_demo() rotates the characters / - \ | at one x,y cell with puts_at for 3 seconds. Compile with a script that captures the compiler output completely (do not cut it with Select-Object -First while the compiler runs: the object file may not be written). Flash programming uses a chain file with memory type Non Volatile Configuration Memory (FLASH), operation Erase,Program,Verify and the JedecChecksum from the .jed.
 
+## 11. Final state of the last build
+
+IP JVos:ip:dvi_mon1:1.1.0 with the options 70x50, C64 style, text Light Blue, background Blue, border Light Blue (BORD565 = 29565 = 0x737D); system memory 16 KB; the SoC build has 3489 LUT4, 1629 registers, 21 of 48 block RAMs, both PLLs, timing met with 0 failing endpoints; the SRAM was programmed with it and the user confirmed it. The flash holds an older (90x60) image and program_flash.xcf still has the old JEDEC checksum.

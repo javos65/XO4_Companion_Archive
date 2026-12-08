@@ -79,6 +79,7 @@ int dvi_mon1_init(dvi_mon1_t *d, uint32_t base)
         d->rows       = (info >> 8) & 0xFFu;
         d->pix_double = (int)((info >> 16) & 1u);
         d->font_c64   = (int)((info >> 17) & 1u);
+        d->border     = (int)((info >> 19) & 1u);
         if (d->cols == 0u || d->rows == 0u) {          /* older IP without INFO register */
             d->cols = DVI_MON1_COLS;
             d->rows = DVI_MON1_ROWS;
@@ -128,6 +129,17 @@ uint32_t dvi_mon1_get_colors(const dvi_mon1_t *d)
 {
     return REG(d, DVI_MON1_REG_COLOR);
 }
+int dvi_mon1_set_border(const dvi_mon1_t *d, uint16_t rgb565)
+{
+    REG(d, DVI_MON1_REG_BORDER) = rgb565;
+    return 1;
+}
+
+uint16_t dvi_mon1_get_border(const dvi_mon1_t *d)
+{
+    return (uint16_t)(REG(d, DVI_MON1_REG_BORDER) & 0xFFFFu);
+}
+
 int dvi_mon1_clear(const dvi_mon1_t *d)
 {
     if (!dvi_mon1_wait_idle(d)) return 0;
