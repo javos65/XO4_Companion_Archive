@@ -83,5 +83,4 @@ Not covered by a combined README: MachXO4C_ARDRGB, MachXO4C_GROVE_EINK and MachX
 
 - Each project folder is self-contained (constraints, custom IP, firmware, Radiant project, release or benchmark folders where applicable).
 - Open items such as exact external part lists are given in the individual prompts and reports; this overview only summarises them.
-- The overview was compiled from the prompts, usage notes and build reports present in the project folders. Most DOCX and PDF reports were not opened.
-- No internal policy number applies to this document and none was supplied.
+- The overview was compiled from the prompts, usage notes and build reports present in the project folders.
