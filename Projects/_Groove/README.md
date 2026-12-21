@@ -75,4 +75,3 @@ Source: `tilt/doc/power_and_utilization.md`. The power is the Radiant Power Calc
 - The power values are estimates, not measurements on the board.
 - Operating range of the display: 0 to 40 C, 40 to 70 % relative humidity. Do not refresh more often than every 180 seconds, as this can damage the panel.
 - Third-party terms apply to the Seeed display documentation and to the NXP FXLS8971CF data sheet in `doc`.
-- No internal policy number applies to this document and none was supplied.

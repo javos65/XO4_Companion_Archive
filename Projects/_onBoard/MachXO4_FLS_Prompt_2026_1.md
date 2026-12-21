@@ -13,7 +13,7 @@ Device: LFMXO4-110HC-6BBG256I. Flash: ISSI IS25LP064A-JBLE (U7), data sheet doc/
 - Always ask for approval before programming the board.
 - Use known tool paths and commands; do not search whole install trees. Never start the GUI programs ippack.exe or ippackc.exe from a shell.
 - Ground every flash and EFB detail in the vendor documents in doc/ (IS25LP064A data sheet, FPGA-IPUG-02287 MachXO4 EFB Module IP User Guide, FPGA-TN-02403 MachXO4 Hardened Control Functions) before changing the design.
-- Formal wording, no emojis, no personal data. Use C:\Users\<name>\ for any user folder. Cite an internal policy number only if one is supplied.
+- Formal wording, no emojis, no personal data. Use C:\Users\<name>\ for any user folder.
 
 ## A. Library block IS25LP064A_efb (custom IP)
 

@@ -103,5 +103,4 @@ The colour design with a RISC-V soft processor managing the camera and colour bl
 
 - All power values are estimates from the Radiant Power Calculator, not measurements on the board.
 - Third-party terms apply: the Lattice reference design licence in the `reference` folder (RD1146, MachXO2/XO3L) and the Sony IMX219 data sheet terms of use.
-- No internal policy number applies to this document and none was supplied.
 - The folder `MachXO4C_CSI_DVI` is a separate, newer project and is not covered here.

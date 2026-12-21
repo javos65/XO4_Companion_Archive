@@ -73,4 +73,3 @@ Usage is from the Radiant map and place and route reports of 24 November 2026. P
 
 - The power values are Radiant estimates except the INA236 value, which is a board measurement on the core rail.
 - Only the project documents named above were read; the DOCX and PDF reports of the three projects were not opened.
-- No internal policy number applies to this document and none was supplied.

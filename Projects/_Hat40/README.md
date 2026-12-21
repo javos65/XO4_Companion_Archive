@@ -69,4 +69,3 @@ Sources: the usage and power note of each project (24 November 2026). Power is t
 
 - The power values are estimates, not measurements on the board.
 - Only the project documents named above were read; the DOCX and PDF reports were not opened.
-- No internal policy number applies to this document and none was supplied.

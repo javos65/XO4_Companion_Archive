@@ -143,4 +143,3 @@ The MKR1000 sends commands and data over SPI, and the FPGA produces a DVI pictur
 
 - **Programming:** SRAM for tests, flash only on explicit request. Programming always requires approval before the board is touched.
 - **Trademarks and artwork:** "Commodore", "VIC-II" and "Arduino" are used only to describe compatibility. The game picture shows artwork in the style of a well-known commercial game; check the rights before redistributing the picture or the game graphics.
-- No internal policy number applies to this document and none was supplied.

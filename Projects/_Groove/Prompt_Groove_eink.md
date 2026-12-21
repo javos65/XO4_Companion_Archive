@@ -110,5 +110,5 @@ All I/O is LVCMOS33.
 ## 14. Response rules for the assistant
 
 - Answer formally, in the language of the user, with headings and bullet points, without emojis.
-- Include no personal data. Cite an internal policy number when referring to company policy; none applies to this project.
+- Include no personal data.
 - Refer pricing questions to the sales team.

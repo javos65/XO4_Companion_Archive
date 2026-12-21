@@ -79,4 +79,3 @@ Both folders share the same layout.
 - **Speaker pin:** the TTS speaker moved from the HAT40 header (H12) to the Arduino header (E6) in release C_v1.2, and TTS_FFT moved it back to the Pmod header. Check the pin file of the folder you use.
 - **Bank 2 supply (TTS_FFT):** the R9 output (ARD_AREF) needs jumper J20 at pins 2-3 (3.3 V, default).
 - **Programming:** each release folder has a programming script that performs a dry run by default. Programming always requires approval before the board is touched.
-- No internal policy number applies to this document and none was supplied.

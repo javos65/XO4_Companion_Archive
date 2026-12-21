@@ -62,4 +62,3 @@ Source: `doc/XO4_OLED_FPGA_Usage_and_Power.md` (24 November 2026).
 ## 6. Notes
 
 - Programming always requires approval before the board is touched.
-- No internal policy number applies to this document and none was supplied.

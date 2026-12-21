@@ -17,7 +17,7 @@ Reference result: release C_v1.2 (C_v1.1 was built, programmed and confirmed wor
 - Always ask for approval before programming the board.
 - Simulation rule: simulate when the speech engine block (TTS_APB RTL, TTSCPU firmware or ROM tables) changes. A change that only affects the RISC-V firmware needs no simulation: compile, load the memory image, build, check timing, release.
 - Use known tool paths and commands; do not search whole install trees. Never start the GUI programs ippack.exe or ippackc.exe from a shell.
-- Formal wording, no emojis, no personal data. Cite an internal policy number only if one is supplied.
+- Formal wording, no emojis, no personal data.
 
 ## Part A: TTS_APB 2.0.0 library block with two clocks
 

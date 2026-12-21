@@ -95,4 +95,3 @@ Sources: the Radiant map and timing reports in each project folder (stage 1: 5 D
 - **Existing README in stage 3:** the file `MachXO4C_DVI_BASIC/doc/README.md` describes the stage 2 project (DVI_Mon1 monitor), not the BASIC interpreter. It should be replaced or corrected.
 - **Monitor compatibility:** the 1280 x 720 at 30 Hz mode of stage 1 is outside the DVI specification and some monitors may not accept it.
 - **Sources:** only the prompts, READMEs, build reports and the stage 3 project report were read. The stage 1 and stage 2 project reports were not opened.
-- No internal policy number applies to this document and none was supplied.

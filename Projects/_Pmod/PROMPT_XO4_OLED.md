@@ -179,4 +179,3 @@ project (every driver defines `SPI_BASE`). Return 1 for success and 0 for timeou
 - IEEE Std 1076-1993 (VHDL), IEEE Std 1149.1 (JTAG), JEDEC JESD3 (programmer data format).
 - Digilent Pmod OLED reference manual and schematic (document 500-222), SSD1306 datasheet.
 - Lattice Radiant 2026.1.1 and Propel 2026.1.1 documentation, MachXO4 Development Board User Guide (FPGA-EB-02073-1-0).
-- No internal company policy is referenced; no policy number applies.
