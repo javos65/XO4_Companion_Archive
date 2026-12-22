@@ -1,0 +1,55 @@
+<html><body>
+<h3>UART 6526</h3>
+<p>Serial port (UART, 8N1, full duplex) for the CPU 6510 IP. It uses the register layout of the MOS 6526 CIA, but only the UART function is built in. The other CIA registers read as 0. The design is our own.</p>
+
+<h4>Function</h4>
+<ul>
+<li>Asynchronous UART: 8 data bits, no parity, 1 stop bit. The transmitter and the receiver work at the same time.</li>
+<li>Timer A (TA) holds the bit time in clocks: CLK_HZ / BAUD after reset (234 = 115200 baud at 27 MHz).</li>
+<li>The receive and transmit flags in ICR can raise irq_o, and each flag has its own mask bit.</li>
+<li>Connects to the cpu6510 I/O bus at $E000-$E0FF. The 16 registers repeat every 16 bytes.</li>
+</ul>
+
+<h4>Register map (offset from $E000)</h4>
+<table border="1" cellpadding="3">
+<tr><th>Offset</th><th>6526 name</th><th>Function here</th></tr>
+<tr><td>$0-$3</td><td>PRA, PRB, DDRA, DDRB</td><td>Not built in; read 0</td></tr>
+<tr><td>$4</td><td>TA LO</td><td>Baud divisor (clocks per bit), low byte</td></tr>
+<tr><td>$5</td><td>TA HI</td><td>Baud divisor, high byte</td></tr>
+<tr><td>$6-$B</td><td>TB, TOD</td><td>Not built in; read 0</td></tr>
+<tr><td>$C</td><td>SDR</td><td>Write: send a byte (ignored while the transmitter is busy). Read: last received byte</td></tr>
+<tr><td>$D</td><td>ICR</td><td>Read: [7] IR (an unmasked flag is set), [3] SP = byte received, [0] TA = byte sent. A read clears all flags.<br>
+Write: [7] = 1 sets, [7] = 0 clears the mask bits written as 1. Mask bits: [3] SP, [0] TA</td></tr>
+<tr><td>$E</td><td>CRA</td><td>Read: [0] START = 1 while the transmitter is busy. Writes are ignored</td></tr>
+<tr><td>$F</td><td>CRB</td><td>Not built in; reads 0</td></tr>
+</table>
+<p>Differences from the 6526:</p>
+<ul>
+<li>The serial port is an asynchronous UART, not a synchronous shift register.</li>
+<li>Timer A holds the bit time and does not count down.</li>
+<li>The ICR TA flag means "byte sent".</li>
+<li>There is no overrun flag.</li>
+</ul>
+
+<h4>Ports</h4>
+<table border="1" cellpadding="3">
+<tr><th>Port</th><th>Dir</th><th>Description</th></tr>
+<tr><td>clk_i</td><td>in</td><td>Clock; the same clock as cpu6510</td></tr>
+<tr><td>rst_n_i</td><td>in</td><td>Reset, active low, synchronous (from cpu6510 sys_rst_n_o)</td></tr>
+<tr><td>io_addr_i[7:0]</td><td>in</td><td>Register address; only bits [3:0] are decoded (cpu6510 io_addr_o)</td></tr>
+<tr><td>io_wd_i[7:0]</td><td>in</td><td>Write data (cpu6510 io_wd_o)</td></tr>
+<tr><td>io_wr_i</td><td>in</td><td>Write strobe, one clock (cpu6510 io_wr_o)</td></tr>
+<tr><td>io_rd_i</td><td>in</td><td>Read strobe, one clock; used to clear the ICR flags on a read (cpu6510 io_rd_o)</td></tr>
+<tr><td>io_rd_o[7:0]</td><td>out</td><td>Read data, combinational (to cpu6510 io_rd_i)</td></tr>
+<tr><td>irq_o</td><td>out</td><td>Interrupt, active high (to cpu6510 io_irq_i)</td></tr>
+<tr><td>rx_i</td><td>in</td><td>Serial input</td></tr>
+<tr><td>tx_o</td><td>out</td><td>Serial output; high when idle</td></tr>
+</table>
+
+<h4>Parameters</h4>
+<table border="1" cellpadding="3">
+<tr><th>Name</th><th>Default</th><th>Description</th></tr>
+<tr><td>CLK_HZ</td><td>27000000</td><td>Frequency of clk_i in Hz</td></tr>
+<tr><td>BAUD</td><td>115200</td><td>Baud rate after reset; the CPU can change it through TA</td></tr>
+</table>
+</body></html>

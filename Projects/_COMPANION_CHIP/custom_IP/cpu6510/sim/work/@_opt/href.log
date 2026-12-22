@@ -1,0 +1,20 @@
+BEGIN 1:cpu6502_core:fast:work
+    N :  1:tb_cpu6510:fast:work
+    C :  1:tb_cpu6510:fast:work
+    D :  1:tb_cpu6510:fast:work
+    st :  1:tb_cpu6510:fast:work
+    A :  1:tb_cpu6510:fast:work
+    S :  1:tb_cpu6510:fast:work
+    Y :  1:tb_cpu6510:fast:work
+    irq_n_i :  1:tb_cpu6510:fast:work
+    V :  1:tb_cpu6510:fast:work
+    I :  1:tb_cpu6510:fast:work
+    Z :  1:tb_cpu6510:fast:work
+    PC :  1:tb_cpu6510:fast:work
+    X :  1:tb_cpu6510:fast:work
+    nmi_pend :  1:tb_cpu6510:fast:work
+END 
+BEGIN 1:cpu6510:fast:work
+    mem :  1:tb_cpu6510:fast:work
+    ce :  1:tb_cpu6510:fast:work
+END 

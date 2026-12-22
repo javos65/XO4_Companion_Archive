@@ -1,0 +1,9 @@
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_core.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_dma.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_rstctl.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_spi.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_sprite.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_tmds.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic_video.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/rtl/vic.v
+C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/tb_vic.v

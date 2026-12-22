@@ -1,0 +1,4 @@
+BEGIN 1:sidplayer:fast:work
+    tick_take :  1:tb_sidplayer:fast:work
+    st :  1:tb_sidplayer:fast:work
+END 

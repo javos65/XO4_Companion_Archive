@@ -1,0 +1,86 @@
+<html><body>
+<h3>VIC</h3>
+<p>VIC-II style video controller with 4-bit colour (CLUT to RGB888), a 320x200 bitmap with 2x2 pixels, text mode, 8 sprites and scrolling, on an HDMI output with sound. The register bus comes from the mkr_spi IP (target 0); the video memories are Propel RAM_DP_True blocks, read on port A. The register set follows the Commodore VIC-II at $D000-$D02E and adds new registers at $D02F-$D03F. The design is our own. See doc/VIC_Plan.md and doc/VICII_V2B_Spec.docx of the project.</p>
+
+<h4>Function</h4>
+<ul>
+<li>Video: CEA-861 720x480p at 59.94 Hz (VIC 2, 27 MHz pixel clock, 858 x 525): the 640-clock picture area with 40 border pixels left and right, 480 lines, HSYNC 62 clocks, VSYNC 6 lines, both negative.</li>
+<li>Display window: 320 x 200 source pixels shown as 2 x 2 screen pixels, with a border around it.</li>
+<li>Modes: 4-bit bitmap 320 x 200 (16 colours per pixel), 40 x 25 text (8-line font) or 40 x 20 text (10-line font), text over bitmap, per-cell background from colour RAM, a text layer that does not scroll.</li>
+<li>HIRES_EN (default 0 from design 0x2B): 1 keeps the 640x400 mono hires mode ($D02F bit 4). With 0 the mode is removed to free logic: $D02F bit 4 can still be written and read but has no effect, and mkr_spi reports CAPS bit 2 = 0.</li>
+<li>Colour: 4 CLUTs of 16 entries x 24-bit RGB. Graphics, text, border and every sprite each pick their own CLUT.</li>
+<li>Sprites: 8 sprites of 24 x 21 pixels, 4 bits per pixel, X/Y expand, priority behind the foreground, mono mode, relative mode (moves with the scroll), sprite-sprite and sprite-foreground collision masks. X 24 = left edge, Y 51 = top line of the window.</li>
+<li>Scrolling: playfield offset (OFFSETX/Y) plus VIC-II fine scroll with wrap-around, and an automatic scroll engine (AUTOSCROLLX/Y) that moves the picture every frame.</li>
+<li>Interrupts: vertical blank and the two collisions, with enable bits, on irq_o.</li>
+<li>Audio (HDMI = 1): 16-bit samples at 48 kHz on aud_i / aud_stb_i (from the SID 6581 IP) are sent as 2-channel L-PCM (the mono sample on left and right) in HDMI data islands in the horizontal blanking: one island per line with an audio sample packet (up to 4 samples) and, in turn, Audio Clock Regeneration (N 6144, CTS 27000), the AVI InfoFrame (RGB, 4:3, VIC 2) and the Audio InfoFrame (2 channels). Preambles, guard bands, TERC4 coding and BCH parity follow HDMI 1.4. HDMI = 0 gives plain DVI without data islands.</li>
+<li>TMDS: 10:1 serializers on ODDRXE (clk_ser_i = 5 x clk_i), pseudo-differential LVCMOS33 pairs.</li>
+</ul>
+
+<h4>Memory (fixed addresses, through mkr_spi)</h4>
+<table border="1" cellpadding="3">
+<tr><th>Address</th><th>Contents</th><th>VIC port</th></tr>
+<tr><td>$0000-$7FFF</td><td>Bitmap, 160 bytes per line, 2 pixels per byte</td><td>vbm_* (15 address bits)</td></tr>
+<tr><td>$8000-$83FF</td><td>Screen RAM: screen codes, 40 per row (bit 7 = reverse video)</td><td>vscr_*</td></tr>
+<tr><td>$8800-$8FFF</td><td>Font: 256 characters x 8 bytes</td><td>vfnt_*</td></tr>
+<tr><td>$9000-$97FF</td><td>Sprites: sprite n at $9000 + n x 256, 21 lines x 12 bytes</td><td>vspr_*</td></tr>
+<tr><td>$D800-$DBFF</td><td>Colour RAM: [3:0] foreground, [7:4] cell background</td><td>vcol_* (shares the screen address)</td></tr>
+</table>
+
+<h4>Registers $D000-$D03F</h4>
+<table border="1" cellpadding="3">
+<tr><th>Address</th><th>Name</th><th>Access</th><th>Function</th></tr>
+<tr><td>$D000-$D00F</td><td>M0X-M7Y</td><td>R/W</td><td>Sprite 0-7 X bits [7:0] (even) and Y (odd)</td></tr>
+<tr><td>$D010</td><td>MSIGX</td><td>R/W</td><td>Bit 8 of the sprite X positions</td></tr>
+<tr><td>$D011</td><td>CR1</td><td>R/W</td><td>[5] BMM bitmap, [4] DEN display enable, [3] RSEL 25/24 rows, [2:0] YSCROLL (3 = no shift)</td></tr>
+<tr><td>$D012</td><td>RASTER</td><td>R</td><td>Current source line (no raster interrupt)</td></tr>
+<tr><td>$D013 / $D014</td><td>LPX / LPY</td><td>R</td><td>Read $FF</td></tr>
+<tr><td>$D015</td><td>MxE</td><td>R/W</td><td>Sprite enable</td></tr>
+<tr><td>$D016</td><td>CR2</td><td>R/W</td><td>[3] CSEL 40/38 columns, [2:0] XSCROLL</td></tr>
+<tr><td>$D017</td><td>MxYE</td><td>R/W</td><td>Sprite Y expand</td></tr>
+<tr><td>$D018</td><td>VMCSB</td><td>R</td><td>Reads $FF (fixed memory addresses)</td></tr>
+<tr><td>$D019</td><td>IRQ</td><td>R/W1C</td><td>[1] sprite-foreground, [2] sprite-sprite, [3] vertical blank, [7] IRQ active</td></tr>
+<tr><td>$D01A</td><td>IRQEN</td><td>R/W</td><td>Enable for $D019 [3:0]</td></tr>
+<tr><td>$D01B</td><td>MxDP</td><td>R/W</td><td>Sprite behind the foreground</td></tr>
+<tr><td>$D01C</td><td>MxMC</td><td>R/W</td><td>Sprite mono mode (every non-zero pixel = MxC colour)</td></tr>
+<tr><td>$D01D</td><td>MxXE</td><td>R/W</td><td>Sprite X expand</td></tr>
+<tr><td>$D01E / $D01F</td><td>MxM / MxD</td><td>R (clear)</td><td>Sprite-sprite / sprite-foreground collision masks, cleared when the byte is shifted out</td></tr>
+<tr><td>$D020 / $D021</td><td>EC / B0C</td><td>R/W</td><td>Border colour / background colour (CLUT index)</td></tr>
+<tr><td>$D022-$D026</td><td>B1C-MM1</td><td>R/W</td><td>Stored only ($D022 = hires pixel-1 colour with HIRES_EN = 1)</td></tr>
+<tr><td>$D027-$D02E</td><td>M0C-M7C</td><td>R/W</td><td>Sprite colours (mono mode)</td></tr>
+<tr><td>$D02F</td><td>CR3</td><td>R/W</td><td>[0] CLUT swap, [1] text over bitmap, [2] 10-line font, [3] per-cell background, [4] 640x400 mono (HIRES_EN = 1 only), [5] text layer not scrolled</td></tr>
+<tr><td>$D030</td><td>FRAME</td><td>R</td><td>Frame counter</td></tr>
+<tr><td>$D031-$D034</td><td>OFFSETX / OFFSETY</td><td>R/W</td><td>Playfield offset, X 10 bits, Y 9 bits (low byte, high bits)</td></tr>
+<tr><td>$D035 / $D036</td><td>AUTOSCROLLX / Y</td><td>R/W</td><td>[3] direction, [2:0] speed: 0 off, 1-3 = 1 pixel per 8/4/2 frames, 4-7 = 1/2/4/8 pixels per frame</td></tr>
+<tr><td>$D037</td><td>CLUTSEL</td><td>R/W</td><td>CLUT for [1:0] graphics, [3:2] text, [5:4] border</td></tr>
+<tr><td>$D038 / $D039</td><td>SPRCLUTA / B</td><td>R/W</td><td>CLUT for sprites 0-3 / 4-7, 2 bits each (reset $55)</td></tr>
+<tr><td>$D03A</td><td>SPRREL</td><td>R/W</td><td>Sprite relative mode</td></tr>
+<tr><td>$D03B-$D03E</td><td>-</td><td>R</td><td>Read $FF</td></tr>
+<tr><td>$D03F</td><td>VICVER</td><td>R</td><td>VIC register-set version (parameter VICVER, $07)</td></tr>
+<tr><td>$D400-$D4FF</td><td>CLUT0-3</td><td>R/W</td><td>4 tables x 16 entries x (R, G, B, unused)</td></tr>
+</table>
+
+<h4>Ports</h4>
+<table border="1" cellpadding="3">
+<tr><th>Port</th><th>Dir</th><th>Description</th></tr>
+<tr><td>clk_i</td><td>in</td><td>Pixel and system clock, 27 MHz</td></tr>
+<tr><td>clk_ser_i</td><td>in</td><td>Serializer clock, 5 x clk_i (135 MHz) from the same PLL</td></tr>
+<tr><td>pll_lock_i, rst_n_i</td><td>in</td><td>PLL lock and reset (active low); both must be high to run</td></tr>
+<tr><td>t_req_i, t_we_i, t_addr_i[15:0], t_wd_i[7:0], t_cpu_i</td><td>in</td><td>Register bus from mkr_spi target 0 (t0_*)</td></tr>
+<tr><td>t_ack_o, t_rd_o[7:0]</td><td>out</td><td>Acknowledge and read data to mkr_spi</td></tr>
+<tr><td>t_cons_i, t_cons_addr_i[15:0]</td><td>in</td><td>Read byte consumed on SPI (clears $D01E / $D01F)</td></tr>
+<tr><td>irq_o</td><td>out</td><td>VIC interrupt, level (to mkr_spi t0_irq_i)</td></tr>
+<tr><td>vblank_o</td><td>out</td><td>1 outside the display window (to mkr_spi t0_vblank_i)</td></tr>
+<tr><td>aud_i[15:0]</td><td>in</td><td>Signed 16-bit audio sample, clk_i domain</td></tr>
+<tr><td>aud_stb_i</td><td>in</td><td>One clk_i pulse per sample, 48000 Hz exactly (the ACR values assume 48 kHz at 27 MHz)</td></tr>
+<tr><td>vbm_*, vscr_*, vcol_*, vfnt_*, vspr_* (ce, addr, wd, we, rd)</td><td>-</td><td>Read ports to RAM_DP_True port A; 1 clock read latency (REGMODE off). Write enables are 0</td></tr>
+<tr><td>tmds_clk_p_o, tmds_clk_n_o, tmds_d_p_o[2:0], tmds_d_n_o[2:0]</td><td>out</td><td>TMDS clock and data lanes (P and N driven with complementary data)</td></tr>
+</table>
+
+<h4>Parameters</h4>
+<table border="1" cellpadding="3">
+<tr><th>Name</th><th>Default</th><th>Description</th></tr>
+<tr><td>VICVER</td><td>7</td><td>Value read at $D03F</td></tr>
+<tr><td>HDMI</td><td>1</td><td>1 = HDMI with audio data islands, 0 = plain DVI</td></tr>
+<tr><td>HIRES_EN</td><td>0</td><td>RTL parameter (not in the Propel configuration): 1 = keep the 640x400 mono mode, 0 = removed (design 0x2B)</td></tr>
+</table>
+</body></html>

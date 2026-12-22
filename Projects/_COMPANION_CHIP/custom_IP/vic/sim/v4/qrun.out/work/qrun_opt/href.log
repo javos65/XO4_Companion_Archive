@@ -1,0 +1,19 @@
+BEGIN 1:vic_core:fast:work
+    spr :  1:tb_vic:fast:work
+    col :  1:tb_vic:fast:work
+    scr :  1:tb_vic:fast:work
+    vr :  1:tb_vic:fast:work
+    bm :  1:tb_vic:fast:work
+    fnt :  1:tb_vic:fast:work
+END 
+BEGIN 1:vic:fast:work
+    g :  1:tb_vic:fast:work
+    vbl :  1:tb_vic:fast:work
+    b :  1:tb_vic:fast:work
+    r :  1:tb_vic:fast:work
+    de :  1:tb_vic:fast:work
+    vs_n :  1:tb_vic:fast:work
+END 
+BEGIN 1:vic_video:fast:work
+    sregs_s :  1:tb_vic:fast:work
+END 

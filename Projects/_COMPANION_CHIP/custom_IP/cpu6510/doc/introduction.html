@@ -1,0 +1,54 @@
+<html><body>
+<h3>CPU 6510</h3>
+<p>Compact 8-bit processor that is compatible with the MOS 6510 at instruction level. It replaces the RISC-V SoC of the VICII companion chip and needs only two EBR blocks (2 KB) for its program and data memory. The design is our own; it copies no code from other cores.</p>
+
+<h4>Function</h4>
+<ul>
+<li>6502 core with all 151 documented opcodes, NMOS decimal mode, IRQ (level), NMI (edge) and BRK. Undocumented opcodes run as NOPs. Timing is not cycle exact.</li>
+<li>The core runs one cycle every second clock: 13.5 MHz at a 27 MHz clock.</li>
+<li>2 KB memory in EBR (2 blocks on the MachXO4), loaded with the firmware image from INIT_FILE.</li>
+<li>6510 I/O port: 8 bits, with a direction register.</li>
+<li>APB master for the $D000-$DFFF window. The core waits until PREADY.</li>
+<li>8-bit I/O bus at $E000-$E0FF for a peripheral such as uart6526.</li>
+<li>System reset: sys_rst_n_o goes high 16 clocks after the PLL locks, and goes low again when rst_n_i is pulled low.</li>
+</ul>
+
+<h4>Address map (CPU)</h4>
+<table border="1" cellpadding="3">
+<tr><th>Address</th><th>Function</th></tr>
+<tr><td>$0000</td><td>I/O port data direction (1 = output); 0 after reset</td></tr>
+<tr><td>$0001</td><td>I/O port data. A read returns the output value where the direction bit is 1, and port_i where it is 0</td></tr>
+<tr><td>$0002-$07FF</td><td>Memory: zero page, stack at $0100-$01FF, data</td></tr>
+<tr><td>$D000-$DFFF</td><td>APB window: PADDR = {address, 2'b00}; the byte is on bits [7:0]</td></tr>
+<tr><td>$E000-$E0FF</td><td>I/O bus: io_addr_o = address bits [7:0]</td></tr>
+<tr><td>$F800-$FFFF</td><td>The same 2 KB memory again: code and the NMI, RESET and IRQ vectors</td></tr>
+<tr><td>Other addresses</td><td>Read as $FF; writes are ignored</td></tr>
+</table>
+<p><b>Note:</b> $0200-$07FF is the same memory as $FA00-$FFFF. Place variables in zero page or above the end of the code.</p>
+
+<h4>Ports</h4>
+<table border="1" cellpadding="3">
+<tr><th>Port</th><th>Dir</th><th>Description</th></tr>
+<tr><td>clk_i</td><td>in</td><td>System clock (27 MHz in the VICII design)</td></tr>
+<tr><td>rst_n_i</td><td>in</td><td>Board reset, active low, asynchronous</td></tr>
+<tr><td>pll_lock_i</td><td>in</td><td>PLL lock; reset is held until it is high</td></tr>
+<tr><td>sys_rst_n_o</td><td>out</td><td>System reset for the other IPs, active low</td></tr>
+<tr><td>APB_M0 (PSEL, PENABLE, PADDR[17:0], PWRITE, PWDATA[31:0], PRDATA[31:0], PREADY, PSLVERR)</td><td>-</td><td>APB master. PSLVERR is ignored</td></tr>
+<tr><td>irq_i (IRQ_S0)</td><td>in</td><td>Interrupt request, active high</td></tr>
+<tr><td>io_addr_o[7:0], io_wd_o[7:0]</td><td>out</td><td>I/O bus address and write data</td></tr>
+<tr><td>io_wr_o, io_rd_o</td><td>out</td><td>Write and read strobes, one clock wide</td></tr>
+<tr><td>io_rd_i[7:0]</td><td>in</td><td>I/O read data (combinational in the peripheral)</td></tr>
+<tr><td>io_irq_i</td><td>in</td><td>Peripheral interrupt, active high, ORed with irq_i</td></tr>
+<tr><td>port_i[7:0], port_o[7:0], port_dir_o[7:0]</td><td>-</td><td>6510 I/O port pins, output values and directions</td></tr>
+</table>
+
+<h4>Parameters</h4>
+<table border="1" cellpadding="3">
+<tr><th>Name</th><th>Default</th><th>Description</th></tr>
+<tr><td>INIT_FILE</td><td>fw6510.mem</td><td>Firmware image: 2048 lines, one hex byte per line (memory offsets $000-$7FF). Give an absolute path with forward slashes.</td></tr>
+</table>
+
+<h4>Firmware</h4>
+<p>The project folder custom_IP/cpu6510 holds the assembler (tools/asm6502.py), the firmware source (fw/fw6510.asm), a reference model and the simulation testbench (sim/run_sim.ps1). Assemble with: python -I tools/asm6502.py fw/fw6510.asm -o fw/fw6510.mem -l fw/fw6510.lst</p>
+<p>Firmware fw6510 1.1 (VICII design 0x2B): sets the boot colours in CLUT3 and text mode, shows the boot screen (from the RAM init files) for 30 frames, then releases the MKR reset, sets CPU ready and prints the status on the UART (115200 8N1). It does not touch the VIC after that. Console keys: r MKR reset pulse, b bootloader, h hold / release, s status, ? help, w AAAA DD write a byte, q AAAA read a byte. Variables in zero page $02-$3F, stack at $0100, code from $FA00.</p>
+</body></html>

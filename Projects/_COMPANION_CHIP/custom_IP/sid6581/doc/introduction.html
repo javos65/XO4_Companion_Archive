@@ -1,0 +1,85 @@
+<html><body>
+<h3>SID 6581</h3>
+<p>Sound generator with the register layout and the sound of the MOS 6581 SID (the sound chip of the Commodore 64). It has three voices, a programmable filter and volume control. The audio goes out on one pin as a fixed-frequency PWM signal, which can drive an amplified speaker or an RC low-pass filter directly. The design is our own; the behaviour follows the 6581 data sheet and the published measurements of the chip.</p>
+
+<h4>Function</h4>
+<ul>
+<li>Three voices. Each has a 24-bit oscillator, four waveforms (triangle, sawtooth, pulse, noise) and an ADSR envelope.</li>
+<li>Hard sync and ring modulation between the voices: voice 1 from voice 3, voice 2 from voice 1, voice 3 from voice 2.</li>
+<li>Waveforms can be combined; the result is the bitwise AND of the selected waveforms.</li>
+<li>ADSR envelope with the 6581 rate table and the exponential decay steps. The rate counter compares for equality, so the 6581 "ADSR bug" (a long delay after lowering a rate) also happens here.</li>
+<li>Filter: state-variable filter with low-pass, band-pass and high-pass outputs (they can be combined). The cutoff follows the non-linear 6581 curve (about 220 Hz to 18 kHz) and is held in one EBR. Resonance has 16 steps.</li>
+<li>Voice 3 can be switched off (3OFF) for use as a modulation source through OSC3 and ENV3.</li>
+<li>Volume with the 6581 DC offset: writing the volume register changes the output level, so sample playback through the volume register works as on the 6581.</li>
+<li>C64 audio output stage: a low-pass of about 16 kHz (two first-order stages of 17 kHz; the second also suppresses aliasing at 48 kHz) and a high-pass of about 16 Hz that removes the DC offset, like the output network and coupling capacitor of the C64.</li>
+<li>Output: a 16-bit sample at exactly 48 kHz (sample_o / sample_stb_o, for HDMI audio through the VIC IP) and a PWM signal on audio_o: 512 clk_i clocks per period (52.7 kHz at 27 MHz), 9-bit duty with first-order noise shaping of the dropped bits, duty = 50 % + sample / 65536. The sample is rounded, so silence is an exact 50 % square at the carrier: no hiss, no idle tones and no chirp when a note ends. With FADE = 1 (default), after 100 ms of silence (FADE_IDLE_MS) the 50 % midpoint ramps down to 0 % in about 0.26 s (FADE_DN_MS = 256), so the pin stays low and no carrier reaches the amplifier; the first sound ramps it back up in about 10 ms (FADE_UP_MS). The ramp goes through the error feedback, with a small LFSR dither during the ramp only, so it has no steps and no buzz. Parameter AUDIO_MODE = 0 selects the earlier 2nd-order sigma-delta at the clk_i rate (with LFSR dither, parameter DITHER).</li>
+<li>Bus: the mkr_spi target port (target 1). The MKR1000 reaches the registers over SPI.</li>
+</ul>
+
+<h4>Register map</h4>
+<p>Only address bits [4:0] are decoded, so the 32 registers repeat over the whole target address range. The write registers read $FF.</p>
+<table border="1" cellpadding="3">
+<tr><th>Address</th><th>Name</th><th>Function</th></tr>
+<tr><td>$00 / $07 / $0E</td><td>FREQ LO</td><td>Voice 1/2/3 frequency, low byte</td></tr>
+<tr><td>$01 / $08 / $0F</td><td>FREQ HI</td><td>Voice 1/2/3 frequency, high byte. f(Hz) = FREQ x 985248 / 16777216</td></tr>
+<tr><td>$02 / $09 / $10</td><td>PW LO</td><td>Pulse width, low byte</td></tr>
+<tr><td>$03 / $0A / $11</td><td>PW HI</td><td>Pulse width, bits [3:0] = bits 11..8</td></tr>
+<tr><td>$04 / $0B / $12</td><td>CONTROL</td><td>[7] noise, [6] pulse, [5] sawtooth, [4] triangle, [3] TEST, [2] RING, [1] SYNC, [0] GATE</td></tr>
+<tr><td>$05 / $0C / $13</td><td>AD</td><td>[7:4] attack, [3:0] decay</td></tr>
+<tr><td>$06 / $0D / $14</td><td>SR</td><td>[7:4] sustain level, [3:0] release</td></tr>
+<tr><td>$15</td><td>FC LO</td><td>Filter cutoff, bits [2:0]</td></tr>
+<tr><td>$16</td><td>FC HI</td><td>Filter cutoff, bits 10..3</td></tr>
+<tr><td>$17</td><td>RES/FILT</td><td>[7:4] resonance, [3] EXT (no effect), [2:0] voice 3/2/1 through the filter</td></tr>
+<tr><td>$18</td><td>MODE/VOL</td><td>[7] 3OFF, [6] HP, [5] BP, [4] LP, [3:0] volume</td></tr>
+<tr><td>$19 / $1A</td><td>POT X / POT Y</td><td>Read $FF (no paddles)</td></tr>
+<tr><td>$1B</td><td>OSC3</td><td>Read: upper 8 bits of the voice 3 waveform</td></tr>
+<tr><td>$1C</td><td>ENV3</td><td>Read: voice 3 envelope level</td></tr>
+<tr><td>$1D-$1F</td><td>-</td><td>Read $FF</td></tr>
+</table>
+
+<h4>Differences from the 6581</h4>
+<ul>
+<li>The analog parts are modelled digitally: the filter is linear (no 6581 distortion), and combined waveforms are a plain AND.</li>
+<li>No external audio input (EXT IN) and no paddle inputs.</li>
+<li>Write-only registers read $FF instead of the last value on the bus.</li>
+</ul>
+
+<h4>Ports</h4>
+<table border="1" cellpadding="3">
+<tr><th>Port</th><th>Dir</th><th>Description</th></tr>
+<tr><td>clk_i</td><td>in</td><td>Clock; must be at least 18 x SID_HZ (27 MHz in the VICII SoC)</td></tr>
+<tr><td>rst_n_i</td><td>in</td><td>Reset, active low, synchronous; clears all registers (silence)</td></tr>
+<tr><td>req_i</td><td>in</td><td>Bus request, one clock wide (mkr_spi t1_req_o)</td></tr>
+<tr><td>we_i</td><td>in</td><td>1 = write, 0 = read (mkr_spi t1_we_o)</td></tr>
+<tr><td>addr_i[15:0]</td><td>in</td><td>Register address; bits [4:0] are decoded (mkr_spi t1_addr_o)</td></tr>
+<tr><td>wd_i[7:0]</td><td>in</td><td>Write data (mkr_spi t1_wd_o)</td></tr>
+<tr><td>cpu_i</td><td>in</td><td>Request source from mkr_spi; not used</td></tr>
+<tr><td>ack_o</td><td>out</td><td>Acknowledge, one clock after req_i (to mkr_spi t1_ack_i)</td></tr>
+<tr><td>rd_o[7:0]</td><td>out</td><td>Read data, valid with ack_o (to mkr_spi t1_rd_i)</td></tr>
+<tr><td>irq_o</td><td>out</td><td>Always 0 (to mkr_spi t1_irq_i)</td></tr>
+<tr><td>audio_o</td><td>out</td><td>PWM audio (clk_i / 512, 50 % duty around the sound, held low after silence when FADE = 1); drive a speaker amplifier input or an RC low-pass filter</td></tr>
+<tr><td>sample_o[15:0]</td><td>out</td><td>Signed 16-bit audio sample at 48 kHz (AUD_HZ), after the C64 output stage</td></tr>
+<tr><td>sample_stb_o</td><td>out</td><td>One-clock strobe per sample, exactly AUD_HZ (48000 Hz) from CLK_HZ</td></tr>
+</table>
+
+<h4>Parameters</h4>
+<table border="1" cellpadding="3">
+<tr><th>Name</th><th>Default</th><th>Description</th></tr>
+<tr><td>CLK_HZ</td><td>27000000</td><td>Frequency of clk_i in Hz</td></tr>
+<tr><td>SID_HZ</td><td>985248</td><td>SID clock in Hz: 985248 for a PAL C64, 1022727 for an NTSC C64. The filter cutoff table is made for 985248 Hz.</td></tr>
+</table>
+<p>RTL parameters (not in the Propel configuration; the defaults are used in the VICII design 0x2B):</p>
+<table border="1" cellpadding="3">
+<tr><th>Name</th><th>Default</th><th>Description</th></tr>
+<tr><td>AUD_HZ</td><td>48000</td><td>Rate of sample_o / sample_stb_o (HDMI audio)</td></tr>
+<tr><td>AUDIO_MODE</td><td>1</td><td>audio_o: 1 = noise-shaped PWM, 0 = 2nd-order sigma-delta at the clk_i rate</td></tr>
+<tr><td>FADE</td><td>1</td><td>PWM: 1 = fade the pin to 0 % duty during silence</td></tr>
+<tr><td>FADE_IDLE_MS</td><td>100</td><td>Silence (sample exactly 0) before the fade starts</td></tr>
+<tr><td>FADE_DN_MS</td><td>256</td><td>Fade-out time (50 % to 0 %)</td></tr>
+<tr><td>FADE_UP_MS</td><td>10</td><td>Fade-in time on the first sound</td></tr>
+<tr><td>DITHER, DITHER_SH</td><td>1, 1</td><td>Sigma-delta dither on/off and amplitude (AUDIO_MODE 0 only)</td></tr>
+</table>
+
+<h4>Resources (LFMXO4, 27 MHz)</h4>
+<p>About 2500 LUT4 and 1 EBR (the cutoff table) in the VICII SoC; one shared multiplier in logic. A 19-step sequencer per SID clock computes the voices, the filter, the volume and the output stage.</p>
+</body></html>

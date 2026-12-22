@@ -1,0 +1,69 @@
+<lsccip:memoryMaps xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <lsccip:memoryMap>
+        <lsccip:name>apb_vic</lsccip:name>
+        <lsccip:displayName>apb_vic</lsccip:displayName>
+        <lsccip:description>VIC 16-bit bus window: one byte per 32-bit word, word offset = bus address x 4</lsccip:description>
+        <lsccip:addressBlock>
+            <lsccip:name>VicBus</lsccip:name>
+            <lsccip:displayName>VicBus</lsccip:displayName>
+            <lsccip:description>Bitmap 0x0000-0x7FFF, VIC registers 0xD000-0xD03F, system registers 0xD080-0xD0BF, CLUT 0xD400-0xD47F (bus addresses)</lsccip:description>
+            <lsccip:baseAddress>0</lsccip:baseAddress>
+            <lsccip:range>262144</lsccip:range>
+            <lsccip:width>32</lsccip:width>
+            <lsccip:register>
+                <lsccip:name>BITMAP0</lsccip:name>
+                <lsccip:displayName>BITMAP0</lsccip:displayName>
+                <lsccip:description>First bitmap byte (bus address 0x0000); 32768 bytes follow at word steps</lsccip:description>
+                <lsccip:addressOffset>0x0</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>DATA</lsccip:name>
+                    <lsccip:displayName>DATA</lsccip:displayName>
+                    <lsccip:description>Two 4-bit pixels, high nibble left</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>8</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>VIC_EC</lsccip:name>
+                <lsccip:displayName>VIC_EC</lsccip:displayName>
+                <lsccip:description>VIC $D020 border colour (bus address 0xD020)</lsccip:description>
+                <lsccip:addressOffset>0x34080</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-write</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>EC</lsccip:name>
+                    <lsccip:displayName>EC</lsccip:displayName>
+                    <lsccip:description>Border colour index</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>4</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-write</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+            <lsccip:register>
+                <lsccip:name>SYS_ID0</lsccip:name>
+                <lsccip:displayName>SYS_ID0</lsccip:displayName>
+                <lsccip:description>System register 0xD080: first ID byte 'X' (ID = "XO4C")</lsccip:description>
+                <lsccip:addressOffset>0x34200</lsccip:addressOffset>
+                <lsccip:size>32</lsccip:size>
+                <lsccip:volatile>true</lsccip:volatile>
+                <lsccip:access>read-only</lsccip:access>
+                <lsccip:field>
+                    <lsccip:name>ID0</lsccip:name>
+                    <lsccip:displayName>ID0</lsccip:displayName>
+                    <lsccip:description>0x58</lsccip:description>
+                    <lsccip:bitOffset>0</lsccip:bitOffset>
+                    <lsccip:bitWidth>8</lsccip:bitWidth>
+                    <lsccip:volatile>true</lsccip:volatile>
+                    <lsccip:access>read-only</lsccip:access>
+                </lsccip:field>
+            </lsccip:register>
+        </lsccip:addressBlock>
+    </lsccip:memoryMap>
+</lsccip:memoryMaps>

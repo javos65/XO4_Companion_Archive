@@ -1,0 +1,5 @@
+2 13 sid6581_voice 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sid6581/sim/work 0 0 131072 0 446 0
+2 14 sid6581_fc_rom 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sid6581/sim/work 0 0 262144 0 1037 0
+1 7 sid6581 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sid6581/sim/work 0 0 786432 0 3703 0
+1 7 sid6581 7 fast__1 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sid6581/sim/work 0 0 786432 0 3703 0
+1 11 tb_sid_idle 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sid6581/sim/work 0 0 1753088 0 7838 0

@@ -1,0 +1,7 @@
+<lsccip:addressSpaces xmlns:lsccip="http://www.latticesemi.com/XMLSchema/Radiant/ip">
+    <lsccip:addressSpace>
+        <lsccip:name>cpu6510_apb_Address_Space</lsccip:name>
+        <lsccip:range>0x40000</lsccip:range>
+        <lsccip:width>32</lsccip:width>
+    </lsccip:addressSpace>
+</lsccip:addressSpaces>

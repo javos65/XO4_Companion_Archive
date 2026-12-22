@@ -1,0 +1,5 @@
+BEGIN 1:cpu6502_core:fast:work
+    nmi_pend :  1:tb_cpu6510:fast:work
+    I :  1:tb_cpu6510:fast:work
+    irq_n_i :  1:tb_cpu6510:fast:work
+END 

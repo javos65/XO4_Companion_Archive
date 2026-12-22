@@ -1,0 +1,14 @@
+SIDLoop set mario_sfx - from Mario_Bros.sid, "Mario Bros" / Gregg A. Tavares / 1984 Atarisoft
+Third-party tune: internal test use only.
+Clock NTSC (frequencies corrected to the PAL SID clock: yes), frame rate 59.826 Hz
+Image 1073 of 4096 bytes
+
+entry song  start   bytes  frames  seconds  mode  voice               name
+   0    5  0x0040     50       7     0.12  once  voice 1 (from 3)    landing
+   1    6  0x0072    237      62     1.04  once  voice 1 (from 3)    hit hard
+   2    9  0x015F    135      68     1.14  once  voice 1 (from 3)    end of health
+   3   10  0x01E6    180      64     1.07  once  voice 1 (from 3)    small hit
+   4   11  0x029A     70      11     0.18  once  voice 1 (from 3)    jump
+   5   16  0x02E0    120      90     1.50  once  voice 1 (from 3)    game over
+   6   17  0x0358    167     335     5.60  once  voice 1 (from 3)    level reached
+   7   13  0x03FF     50      27     0.45  once  voice 1 (from 3)    points scored

@@ -1,0 +1,15 @@
+{
+  "job_id": "sim_05f67b5f",
+  "backend": "local",
+  "pid": 51172,
+  "completion_file": "C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\sim\\v4\\.sim_jobs\\sim_05f67b5f.done",
+  "log_path": "C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\sim\\v4\\sim.log",
+  "start_time": "2026-12-19T12:19:02.337155",
+  "work_dir": "C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\sim\\v4",
+  "device": "lfmxo4",
+  "status": "completed",
+  "verdict": "PASS",
+  "exit_code": 0,
+  "run_script": "C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\sim\\v4\\run.cmd",
+  "end_time": "2026-12-19T12:22:39.638149"
+}

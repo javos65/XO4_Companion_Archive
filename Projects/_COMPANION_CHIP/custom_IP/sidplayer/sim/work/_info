@@ -1,0 +1,81 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+R0
+R1
+R0
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 dC:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sidplayer/sim
+T_opt
+!i145 1
+!i144 0
+!s110 1797876374
+VMXH;M4Z:NQB01RaonlbP=2
+04 12 4 work tb_sidplayer fast 0
+=1-6cf6da3e865e-6b296a95-1e4-85a4
+R1
+!s12f OEM25U2 
+!s12b OEM100
+!s124 OEM100
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work
+tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+OL;O;2025.2;82
+vsidplayer
+Z3 2..\rtl\sidplayer.v|tb_sidplayer.v
+Z4 !s110 1797876370
+!i10b 1
+!s100 8Dm[gl=Q<WZoC>cIM`jT`0
+IOk=86;m?FXbl=8ZUMe@e00
+R2
+w1797876366
+8..\rtl\sidplayer.v
+F..\rtl\sidplayer.v
+!i122 3
+L0 39 340
+Z5 VDg1SIo80bB@j0V0VzS_@n1
+Z6 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z7 !s108 1797876370.000000
+Z8 !s107 tb_sidplayer.v|..\\rtl\\sidplayer.v|
+Z9 !s90 -quiet|..\rtl\sidplayer.v|tb_sidplayer.v|
+!i113 0
+Z10 o-quiet -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z11 tCvgOpt 0 defaultOptions 1085333592
+vtb_sidplayer
+R3
+R4
+!i10b 1
+!s100 Fi=z4eO2aZbiYQ6;8bFhT3
+IoK]:GBfES3cKgjCVhGC`R1
+R2
+w1797873799
+8tb_sidplayer.v
+Ftb_sidplayer.v
+!i122 3
+L0 8 129
+R5
+R6
+r1
+!s85 0
+31
+R7
+R8
+R9
+!i113 0
+R10
+R11

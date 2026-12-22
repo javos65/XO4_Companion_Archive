@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ipxact:component xmlns:ipxact="http://www.accellera.org/XMLSchema/IPXACT/1685-2014" xmlns:lattice="http://www.latticesemi.com/lattice">
+    <ipxact:vendor>custom</ipxact:vendor>
+    <ipxact:library>module</ipxact:library>
+    <ipxact:name>mkr_spi</ipxact:name>
+    <ipxact:version>1.0.0</ipxact:version>
+    <ipxact:model>
+        <ipxact:moduleParameters>
+            <ipxact:moduleParameter configGroups="SystemBuilder" parameterId="CLK_HZ" resolve="generated" type="int">
+                <ipxact:name>CLK_HZ</ipxact:name>
+                <ipxact:matchname sequence_id="0">None</ipxact:matchname>
+                <ipxact:description/>
+                <ipxact:value>27000000</ipxact:value>
+            </ipxact:moduleParameter>
+        </ipxact:moduleParameters>
+    </ipxact:model>
+    <ipxact:vendorExtensions>
+        <lattice:structName>vic_t</lattice:structName>
+        <lattice:initName>vic_init</lattice:initName>
+        <lattice:headerFile>vic.h</lattice:headerFile>
+    </ipxact:vendorExtensions>
+</ipxact:component>

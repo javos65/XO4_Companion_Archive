@@ -1,0 +1,198 @@
+m255
+K4
+z2
+Z0 !s12c _opt2
+Z1 !s99 nomlopt
+Z2 !s12c _opt1
+R1
+R2
+R1
+R0
+R1
+R2
+R1
+R2
+R1
+R2
+R1
+R0
+R1
+R0
+R1
+R2
+R1
+!s12c _opt
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z3 dC:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/sid6581/sim
+T_opt
+!i145 1
+!i144 0
+!s110 1797792343
+V=5a=DRgAUcUd2oWOIndPa2
+Z4 04 10 4 work tb_sid6581 fast 0
+=1-6cf6da3e865e-6b282255-2d4-8e60
+R1
+Z5 !s12f OEM25U6 
+Z6 !s12b OEM100
+Z7 !s124 OEM100
+Z8 !s135 nogc
+o-quiet -auto_acc_if_foreign -work work +acc=n
+Z9 tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+Z10 OL;O;2025.2;82
+R3
+T_opt1
+!i145 1
+!i144 0
+!s110 1797853858
+VH>f4O@6Fdg<fDi]z`M?h[2
+04 11 4 work tb_sid_idle fast 0
+=1-6cf6da3e865e-6b2912a1-65-d010
+R1
+!s12f OEM25U11 
+R6
+R7
+R8
+Z11 o-quiet -auto_acc_if_foreign -work work
+R9
+n@_opt1
+R10
+R3
+T_opt2
+!i145 1
+!i144 0
+!s110 1797853967
+VXj;Xn>gI][nZW0<fb[ZIL3
+R4
+=1-6cf6da3e865e-6b29130d-382-3dec
+R1
+R5
+R6
+R7
+R8
+R11
+R9
+n@_opt2
+R10
+vsid6581
+Z12 2..\rtl\sid6581.v|tb_sid6581.v
+Z13 !s110 1797853963
+!i10b 1
+!s100 aGNB@i3NO[P42LkXVJkUO0
+I3E:5gAKMP4O5WWo5O[mcG3
+R3
+w1797853844
+8..\rtl\sid6581.v
+F..\rtl\sid6581.v
+!i122 11
+L0 26 331
+Z14 VDg1SIo80bB@j0V0VzS_@n1
+Z15 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z16 !s108 1797853963.000000
+Z17 !s107 tb_sid6581.v|..\\rtl\\sid6581.v|
+Z18 !s90 -quiet|..\rtl\sid6581.v|tb_sid6581.v|
+!i113 0
+Z19 o-quiet -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z20 tCvgOpt 0 defaultOptions 1085333592
+vsid6581_fc_rom
+Z21 2..\rtl\sid6581_fc_rom.v|..\rtl\sid6581_voice.v|..\rtl\sid6581.v|tb_sid6581.v
+Z22 !s110 1797846614
+!i10b 1
+!s100 @]HTVO@gCi<H`m>XC=VJk1
+IB__T^iAUFY9XSaL`JiGWX1
+R3
+w1797793159
+8..\rtl\sid6581_fc_rom.v
+F..\rtl\sid6581_fc_rom.v
+!i122 3
+L0 3 522
+R14
+R15
+r1
+!s85 0
+31
+Z23 !s108 1797846614.000000
+Z24 !s107 tb_sid6581.v|..\\rtl\\sid6581.v|..\\rtl\\sid6581_voice.v|..\\rtl\\sid6581_fc_rom.v|
+Z25 !s90 -quiet|..\rtl\sid6581_fc_rom.v|..\rtl\sid6581_voice.v|..\rtl\sid6581.v|tb_sid6581.v|
+!i113 0
+R19
+R20
+vsid6581_voice
+R21
+R22
+!i10b 1
+!s100 ?ejU=CUilT27VQ_I`Aa8`2
+IgV?jB?cmYRLjZGCBHfIRW1
+R3
+w1797792227
+8..\rtl\sid6581_voice.v
+F..\rtl\sid6581_voice.v
+!i122 3
+L0 13 148
+R14
+R15
+r1
+!s85 0
+31
+R23
+R24
+R25
+!i113 0
+R19
+R20
+vtb_sid6581
+R12
+R13
+!i10b 1
+!s100 =56``j0Q<2DAX=1a0KA^h0
+IlC;h5?mFdeh^4gJSk=0eN0
+R3
+w1797853733
+8tb_sid6581.v
+Ftb_sid6581.v
+!i122 11
+L0 4 163
+R14
+R15
+r1
+!s85 0
+31
+R16
+R17
+R18
+!i113 0
+R19
+R20
+vtb_sid_idle
+2..\rtl\sid6581.v|tb_sid_idle.v
+!s110 1797853854
+!i10b 1
+!s100 WXfXeci3GFEWn1ZgIHLJ60
+IAhhabC0kNZbfTIU_I[DUN2
+R3
+w1797853853
+8tb_sid_idle.v
+Ftb_sid_idle.v
+!i122 10
+L0 7 86
+R14
+R15
+r1
+!s85 0
+31
+!s108 1797853854.000000
+!s107 tb_sid_idle.v|..\\rtl\\sid6581.v|
+!s90 -quiet|..\rtl\sid6581.v|tb_sid_idle.v|
+!i113 0
+R19
+R20

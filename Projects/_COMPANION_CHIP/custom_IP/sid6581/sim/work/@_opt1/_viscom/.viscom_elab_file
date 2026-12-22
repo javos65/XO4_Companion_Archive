@@ -1,0 +1,1 @@
+C:/lscc/radiant/2026.1.1/questasim/win64/VisualizerRls/bin/viscom.exe -nolock -quiet -jmem_size 786432 work.tb_sid_idle -quiet -auto_acc_if_foreign -work work -allow_unnamed -o _opt1 -id 1-6cf6da3e865e-6b2912a1-65-d010

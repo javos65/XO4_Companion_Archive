@@ -1,0 +1,331 @@
+m255
+K4
+z2
+Z0 !s12c _opt
+Z1 !s99 nomlopt
+R0
+R1
+!s11f vlog 2025.2 2025.05, May 31 2025
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+Z2 dC:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim
+T_opt
+!i145 1
+!i144 0
+!s110 1797846934
+VTed9CYzHbz=X3]NDPg1[K1
+04 7 4 work tb_hdmi fast 0
+=1-6cf6da3e865e-6b28f794-3de-d764
+R1
+!s12f OEM25U21 
+!s12b OEM100
+!s124 OEM100
+!s135 nogc
+o-quiet -auto_acc_if_foreign -work work
+tCvgOpt 0 defaultOptions 1107585188
+n@_opt
+OL;O;2025.2;82
+vODDRXE
+Z3 2C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_core.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_dma.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_hdmi.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_regs.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_rstctl.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_spi.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_sprite.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_tmds.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_video.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic.v|tb_hdmi.v
+Z4 !s110 1797846929
+!i10b 1
+!s100 a^:N8EZRL1C4UHIWQ3^nQ2
+IUz??QlJ5@X;j]_e;Mm28l2
+R2
+Z5 w1797846779
+Z6 8tb_hdmi.v
+Z7 Ftb_hdmi.v
+!i122 1
+L0 64 5
+Z8 VDg1SIo80bB@j0V0VzS_@n1
+Z9 OL;L;2025.2;82
+r1
+!s85 0
+31
+Z10 !s108 1797846929.000000
+Z11 !s107 tb_hdmi.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_video.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_tmds.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_sprite.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_spi.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_rstctl.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_regs.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_hdmi.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_dma.v|C:\\lscc\\workspace\\MachXO4C_ARD_COMPANION\\custom_IP\\vic\\rtl\\vic_core.v|
+Z12 !s90 -quiet|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_core.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_dma.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_hdmi.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_regs.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_rstctl.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_spi.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_sprite.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_tmds.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_video.v|C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic.v|tb_hdmi.v|
+!i113 0
+Z13 o-quiet -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+Z14 tCvgOpt 0 defaultOptions 1085333592
+n@o@d@d@r@x@e
+vtb_hdmi
+R3
+R4
+!i10b 1
+!s100 a>l[To];UJa00lPSDX5[_0
+I>_UN2QgAkhgH>bZ;iLQfT3
+R2
+R5
+R6
+R7
+!i122 1
+L0 6 56
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic
+R3
+R4
+!i10b 1
+!s100 o=Mk;bGE=AZP8a83Vl>]f1
+IDbgV`J^mQ@XLUZ3A]:L6H0
+R2
+w1797846742
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic.v
+!i122 1
+L0 19 166
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_core
+R3
+R4
+!i10b 1
+!s100 ;zVlAo?=QXfJ:hjXcD9ij0
+IjdQBXWbM^g6:`HaSYoIg80
+R2
+w1797690625
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_core.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_core.v
+!i122 1
+L0 23 492
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_dma
+R3
+R4
+!i10b 1
+!s100 m28R;NK?9V[VEBCSXoL8j0
+Ii=FU1ek^fO9J93>ChYOiz0
+R2
+w1797624028
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_dma.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_dma.v
+!i122 1
+L0 22 143
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_hdmi
+R3
+R4
+!i10b 1
+!s100 hZOAgdfaCoTnMD^5CTITl0
+I;QFgI?BhoG9j>7AVc==nT0
+R2
+w1797846716
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_hdmi.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_hdmi.v
+!i122 1
+L0 34 191
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_regs
+R3
+R4
+!i10b 1
+!s100 VIP3B?m[iEnfMC5V<oS7<0
+I_m=i5<E4]=XQaOcQ]@b=@3
+R2
+w1797769578
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_regs.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_regs.v
+!i122 1
+L0 15 221
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_rstctl
+R3
+R4
+!i10b 1
+!s100 Kg?f8c5ok0PE2PlILBbUd2
+I^ZRL_GGFX2iVJ<0KHYk1B0
+R2
+Z15 w1797618441
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_rstctl.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_rstctl.v
+!i122 1
+L0 18 129
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_spi
+R3
+R4
+!i10b 1
+!s100 H>z534B5[=X;^SiI2JhaJ2
+Ih6L5hCg^CBEOlRFX1Z6?j3
+R2
+R15
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_spi.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_spi.v
+!i122 1
+L0 18 69
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_sprite
+R3
+R4
+!i10b 1
+!s100 ZV]FSoN3fOOUB?gYc3en82
+IQJZc0K3=Fijf8VdF@S2jX0
+R2
+w1797682299
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_sprite.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_sprite.v
+!i122 1
+L0 17 130
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_tmds_enc
+R3
+R4
+!i10b 1
+!s100 ml9jP_Xg50IW=Ri7k?_3I1
+I`h9F30EcGdR0o:0CJl10R0
+R2
+Z16 w1797846638
+Z17 8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_tmds.v
+Z18 FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_tmds.v
+!i122 1
+L0 14 102
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_tmds_ser
+R3
+R4
+!i10b 1
+!s100 l4m<44`lWoRaZ][dE8eYS3
+IUb`EIiAR>a=mBZKfM6moG3
+R2
+R16
+R17
+R18
+!i122 1
+L0 135 32
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14
+vvic_video
+R3
+R4
+!i10b 1
+!s100 I?:8F07<dD;lUOGSUXVBA1
+IK_7zGU`cO?BEoa@f`bz452
+R2
+w1797846929
+8C:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_video.v
+FC:\lscc\workspace\MachXO4C_ARD_COMPANION\custom_IP\vic\rtl\vic_video.v
+!i122 1
+L0 49 527
+R8
+R9
+r1
+!s85 0
+31
+R10
+R11
+R12
+!i113 0
+R13
+R14

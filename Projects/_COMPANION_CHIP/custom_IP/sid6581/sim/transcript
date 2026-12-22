@@ -1,0 +1,32 @@
+# ** Note: (vsim-220) 'C:/lscc/radiant/2026.1.1/questasim/win64/../modelsim.ini' is used as the ini file.
+# vsim -c -quiet tb_sid6581 -do "run -all; quit -f" 
+# Start time: 12:52:45 on Dec 21,2026
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# ** Note: (vopt-220) 'C:/lscc/radiant/2026.1.1/questasim/win64/../modelsim.ini' is used as the ini file.
+# //  Questa Lattice OEM Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# run -all
+# T1 oscillator: 10 MSB rises in 10240 ticks (expect 10)
+# T2 ENV3 after 2000 ticks = de (expect DE..E2)
+# T2 ENV3 after 2400 ticks = ff (expect FF)
+# T2 OSC3 = 71
+# T3 noise: 84 distinct OSC3 values in 100 reads (expect > 50)
+# T4 audio_o duty 0.500761, expected 0.500764
+# T5 sample_o strobes 59477 in 33456365 clocks: 47999.207326 Hz (expect 48000)
+# PASS: tb_sid6581
+# ** Note: $finish    : tb_sid6581.v(164)
+#    Time: 1239090656342 ps  Iteration: 1  Instance: /tb_sid6581
+# End time: 12:54:55 on Dec 21,2026, Elapsed time: 0:02:10
+# Errors: 0, Warnings: 0
