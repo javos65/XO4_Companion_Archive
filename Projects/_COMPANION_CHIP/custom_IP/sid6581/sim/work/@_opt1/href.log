@@ -1,7 +1,0 @@
-BEGIN 1:sid6581:fast:work
-    tick :  1:tb_sid_idle:fast:work
-    g_pwm.ped :  1:tb_sid_idle:fast:work
-END 
-BEGIN 1:sid6581:fast__1:work
-    g_pwm.ped :  1:tb_sid_idle:fast:work
-END 

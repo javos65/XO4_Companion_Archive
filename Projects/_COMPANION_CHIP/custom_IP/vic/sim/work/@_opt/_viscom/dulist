@@ -1,9 +1,0 @@
-2 8 vic_regs 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 131072 0 1158 0
-2 10 vic_sprite 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 131072 0 1064 0
-1 9 vic_video 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 393216 0 4042 0
-2 8 vic_hdmi 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 0 0 883 0
-2 12 vic_tmds_enc 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 0 0 269 0
-2 6 ODDRXE 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 0 0 27 0
-2 12 vic_tmds_ser 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 0 0 128 0
-1 3 vic 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 524288 0 7830 0
-1 7 tb_hdmi 4 fast 63 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/vic/sim/work 0 0 704512 0 8071 0

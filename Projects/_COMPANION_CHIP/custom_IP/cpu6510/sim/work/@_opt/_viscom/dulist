@@ -1,4 +1,0 @@
-2 12 cpu6502_core 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/cpu6510/sim/work 0 0 131072 0 1559 0
-2 7 cpu6510 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/cpu6510/sim/work 0 0 262144 0 1965 0
-2 8 uart6526 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/cpu6510/sim/work 0 0 131072 0 303 0
-1 10 tb_cpu6510 4 fast 67 C:/lscc/workspace/MachXO4C_ARD_COMPANION/custom_IP/cpu6510/sim/work 0 0 573440 0 3059 0
